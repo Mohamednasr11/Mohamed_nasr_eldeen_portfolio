@@ -1,44 +1,45 @@
-# Portfolio UI Redesign & Modern Arabic Font Upgrade
+# Creative Hero Redesign & Project Additions (Bassera & Yalla Go)
 
-This implementation plan covers the complete UI/UX overhaul of the portfolio hero section (fixing profile picture overlap and phone frame placement) and upgrading the Arabic typography to a modern font (`Cairo` / `Tajawal` / `Readex Pro`), adhering to the `flutter-project-engineer` standards.
+This plan outlines the implementation of removing the phone mockup from the Hero section, replacing it with a creative interactive Developer Impact & Value Showcase (Experience Stats, How I Help Companies, Core Tech), and adding two new production projects: **Bassera (بصيرة)** and **Yalla Go (يلا جو)**.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> **Arabic Font Upgrade:** We will replace `Noto Sans Arabic` with a modern, stylish Arabic font family (**`Cairo`** or **`Readex Pro`**), downloading all 5 weights (400, 500, 600, 700, 800) and rewriting their CanvasKit font name tables via `tool/prepare_fonts.py`.
-> **Hero Section Redesign:** We will fix the awkward right-column double stacking (avatar circle over phone frame). The profile picture will be integrated into a sleek, modern author badge next to the role tag, leaving the right column dedicated to the live interactive phone preview (`LivePhone`).
-> **Typography & Sizing:** Adjust title font size and letter-spacing (`Syne`) so "Mohamed Nasr Eldeen" fits without forced line-wraps or ugly overflows.
+> **Hero Section Overhaul:** We will remove the `LivePhone` mockup from the `_Hero` section and replace it with a **Creative Developer Value Showcase**:
+> 1. **Experience & Impact Stats Card**: Highlighting 2+ years of Flutter experience, 6+ projects delivered, 100% Clean Architecture & BLoC compliance.
+> 2. **How I Help Companies Card**: Explaining scalable architecture, AI/cloud integrations, offline-first data, and 60fps performance optimization.
+> 3. **Core Skills Card**: Quick-access interactive tech stack badges.
+>
+> **Adding New Projects (Bassera & Yalla Go):**
+> 1. **Bassera (بصيرة)**: AI Computer Vision & Smart Accessibility Assistant app.
+> 2. **Yalla Go (يلا جو)**: Smart Ride-Hailing & Real-Time Delivery Tracking app.
+> Both projects will be added to `Profile.codeProjects`, `Profile.caseStudies` / featured listings, and skills evidence in English & Arabic.
 
 ## Proposed Changes
 
-### [Component Name] Arabic Font Asset Infrastructure
-- Update `tool/prepare_fonts.py` to download and configure **`Cairo`** or **`Readex Pro`** (400, 500, 600, 700, 800) and generate fixed `.ttf` files in `assets/fonts/`.
-- Update `tool/check_fonts.py` to allow the new Arabic font family in validation gates.
-- Update `pubspec.yaml` font definitions to declare the new Arabic font family.
+### [Component Name] Profile Data & New Projects (`lib/portfolio/profile_data.dart`)
+- Add **Bassera (بصيرة)** to `Profile.codeProjects` with full English & Arabic descriptions, feature bullet points, tech stack (`Flutter`, `BLoC`, `AI Vision`, `Clean Architecture`), and repository links.
+- Add **Yalla Go (يلا جو)** to `Profile.codeProjects` with full English & Arabic descriptions, feature bullet points, tech stack (`Flutter`, `Cubit`, `Google Maps/OSM`, `Firebase`, `Clean Architecture`), and repository links.
+- Update `Profile.skills` evidence references to include Bassera and Yalla Go.
 
-### [Component Name] Theme & Typography (`lib/showcase/theme.dart`)
-- Update `ShowType.arabicFallback` to use the new modern Arabic font family.
-- Tweak display title typography and font sizes for optimal header balance.
+### [Component Name] Hero Section Redesign (`lib/portfolio/portfolio_page.dart`)
+- Update `_Hero`:
+  - Remove `LivePhone` from the right side.
+  - Create `_HeroImpactGrid`: A creative 2-column or 3-card layout on the right side:
+    - **Experience & Metric Highlights** (`2+ Years Experience`, `6+ Projects`, `100% Clean Architecture`).
+    - **"How I Help Companies" Value Section** (Scalable Architecture, AI & Cloud Integrations, High Performance & Offline Persistence).
+    - **Interactive Tech Badges**.
 
-### [Component Name] Hero Section & Portfolio UI (`lib/portfolio/portfolio_page.dart`)
-- Redesign `_Hero` layout:
-  - Place profile picture as a sleek author badge in the hero left column alongside the role tag.
-  - Keep `LivePhone` standalone in the right column with proper height constraints.
-  - Fix title line-breaks and text contrast in dark and light modes.
-- Ensure all sections maintain flawless responsiveness across mobile, tablet, and desktop breakpoints.
-
-### [Component Name] Test Suite (`test/portfolio_test.dart`, `test/check_fonts.py`)
-- Update font checks and layout tests to pass 100%.
+### [Component Name] Test Suite (`test/portfolio_test.dart`)
+- Update any layout tests or project count assertions to accommodate the new projects and Hero redesign.
+- Ensure all 87+ widget tests and layout checks pass 100%.
 
 ## Verification Plan
 
 ### Automated Tests
-- Run `python tool/prepare_fonts.py` to generate and verify CanvasKit font name tables.
-- Run `python tool/check_fonts.py` to verify font integrity.
-- Run `flutter test` to ensure all 87+ widget and layout tests pass cleanly.
-- Run `flutter analyze` to verify zero linter or compiler warnings.
+- Run `flutter analyze` to ensure zero linter or compiler warnings.
+- Run `flutter test` to verify that all widget, layout, and responsive tests pass across all breakpoints (360px to 1440px).
 
 ### Manual Verification
-- Verify the redesigned Hero section layout on web at desktop (1280px+), tablet (820px), and mobile (360px).
-- Verify the new Arabic font rendering in Arabic mode.
-- Verify Light and Dark mode appearance.
+- Test the redesigned Hero section in desktop, tablet, and mobile views in both English and Arabic.
+- Verify Bassera and Yalla Go projects appear in the open-source projects section with full details and responsive styling.

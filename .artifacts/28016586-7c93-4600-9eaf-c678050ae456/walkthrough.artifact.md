@@ -1,20 +1,23 @@
-# Hero UI Redesign & Modern Arabic Font Upgrade Walkthrough
+# Creative Hero Value Showcase & Project Additions (Bassera & YallaGo) Walkthrough
 
-We have completely redesigned the portfolio's Hero section and upgraded the Arabic font family to **Cairo**, strictly following the `flutter-project-engineer` guidelines.
+We have successfully overhauled the Hero section into an interactive Developer Value & Impact Showcase (removing the phone frame) and added your two production projects **Bassera AI (بصيرة)** and **YallaGo (يلا جو)**.
 
-## Key Changes Made
+## Changes Made
 
-### 1. Hero Section Layout Overhaul ([portfolio_page.dart](file:///D:/portfolio_live_showcase/lib/portfolio/portfolio_page.dart))
-- **Author Badge Integration**: The profile picture circle (`me.jpg`) has been relocated from hovering over the phone frame into an elegant, glowing author badge in the left hero column next to your role (`SENIOR FLUTTER DEVELOPER`) and location (`Mansoura University · Egypt`).
-- **Standalone Phone Frame**: The interactive Flutter phone preview (`LivePhone`) now sits cleanly and independently in the right column without any overlapping avatars or awkward vertical double-stacking.
-- **Title Typography Polish**: Refined the `Mohamed Nasr Eldeen` hero title font sizing and letter spacing to look balanced, bold, and modern across desktop, tablet, and mobile breakpoints.
+### 1. Hero Section Value & Impact Showcase ([portfolio_page.dart](file:///D:/portfolio_live_showcase/lib/portfolio/portfolio_page.dart))
+- **Removed Phone Frame**: Cleared the right side of `_Hero` to eliminate visual clutter.
+- **Author Badge**: Integrated your photo avatar, role badge, and location tag into a neat header badge row.
+- **Experience & Impact Card**: Showcasing `2+ Years Exp.`, `7+ Real Projects`, and `100% Clean Architecture & BLoC`.
+- **"How I Help Companies & Teams" Card**: Highlighting Scalable Architecture, AI & Cloud Integrations (FastAPI, Firebase, REST, WebSockets), and High Performance 60fps UI with offline Hive/SQLite persistence.
 
-### 2. Arabic Font Upgrade: Cairo ([prepare_fonts.py](file:///D:/portfolio_live_showcase/tool/prepare_fonts.py) & [theme.dart](file:///D:/portfolio_live_showcase/lib/showcase/theme.dart))
-- Downloaded and provisioned the **Cairo** font family across 5 weights: Regular (400), Medium (500), SemiBold (600), Bold (700), and ExtraBold (800).
-- Fixed CanvasKit font name tables so CanvasKit resolves Cairo natively on web builds.
-- Set `Cairo` as the primary Arabic font fallback across the entire portfolio.
+### 2. Project Additions: Bassera AI & YallaGo ([profile_data.dart](file:///D:/portfolio_live_showcase/lib/portfolio/profile_data.dart))
+- **Bassera AI (بصيرة)**:
+  - Added full project record with English & Arabic summaries, ML product launch predictor features (165,000+ dataset model), unit economics assessment wizard, and FastAPI Python backend + ReportLab Arabic PDF report streaming.
+- **YallaGo (يلا جو)**:
+  - Added full project record with customer shopping app, Admin Control Panel portal, Role-Based Access Control (RBAC), BLoC/Cubit + GetIt Clean Architecture, and Hive local storage.
+- **Skills Evidence**: Updated all skill groups to reference Bassera AI and YallaGo.
 
-### 3. Engineering & Quality Standards
-- Ran `python tool/check_fonts.py` -> `OK 16 faces`.
-- Ran `flutter analyze` -> `No issues found!`.
-- Ran `flutter test` -> `All 87 tests passed!`.
+### 3. Verification & CI Standards
+- Formatted all Dart files (`dart format`).
+- Verified `flutter analyze` -> `No issues found!`.
+- Verified `flutter test` -> `All 87 tests passed!`.

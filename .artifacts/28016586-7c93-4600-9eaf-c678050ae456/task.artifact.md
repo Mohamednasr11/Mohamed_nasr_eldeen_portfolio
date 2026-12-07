@@ -1,5 +1,5 @@
-- `[x]` Create implementation plan and obtain user approval for Hero UI redesign and Arabic font upgrade
-- `[x]` Upgrade Arabic font to Cairo via `prepare_fonts.py` and update `pubspec.yaml`
-- `[x]` Update `theme.dart` with new Arabic font fallback (`Cairo`) and display typography fixes
-- `[x]` Redesign `_Hero` section in `portfolio_page.dart` to fix avatar overlap, title wrapping, and phone frame placement
-- `[x]` Verify with `tool/check_fonts.py`, `flutter analyze`, and `flutter test`
+- `[x]` Create implementation plan and obtain user approval for Hero Value Showcase and project additions (Bassera & Yalla Go)
+- `[x]` Add **Bassera (بصيرة)** and **Yalla Go (يلا جو)** data in `profile_data.dart` with English & Arabic translations
+- `[x]` Redesign `_Hero` section in `portfolio_page.dart` (remove phone mockup, create Experience Stats & How I Help Companies cards)
+- `[x]` Update test assertions in `portfolio_test.dart`
+- `[x]` Verify with `flutter analyze` and `flutter test`
