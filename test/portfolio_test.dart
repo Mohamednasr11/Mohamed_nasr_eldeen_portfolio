@@ -128,7 +128,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 900));
 
     final root = tester.widget<PresentationRoot>(find.byType(PresentationRoot));
-    expect(root.controller.demo.id, 'build_guard');
+    expect(root.controller.demo.id, 'basera_ai');
 
     await tester.tap(find.byTooltip('Back to portfolio'));
     await tester.pump();

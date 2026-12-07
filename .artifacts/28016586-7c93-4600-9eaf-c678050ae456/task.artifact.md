@@ -1,5 +1,6 @@
-- `[x]` Create implementation plan and obtain user approval for Hero Value Showcase and project additions (Bassera & Yalla Go)
-- `[x]` Add **Bassera (بصيرة)** and **Yalla Go (يلا جو)** data in `profile_data.dart` with English & Arabic translations
-- `[x]` Redesign `_Hero` section in `portfolio_page.dart` (remove phone mockup, create Experience Stats & How I Help Companies cards)
-- `[x]` Update test assertions in `portfolio_test.dart`
+- `[x]` Create implementation plan and obtain user approval for interactive case studies (Bassera AI & YallaGo)
+- `[x]` Create `lib/demos/basera_ai_demo.dart` with interactive wizard, ML gauge, unit economics, and Arabic PDF streaming beats
+- `[x]` Create `lib/demos/yalla_go_demo.dart` with interactive storefront, Admin RBAC panel, FCM broadcaster, and Hive cart beats
+- `[x]` Register new demos in `lib/showcase/demos.dart` and `lib/portfolio/profile_data.dart`
+- `[x]` Update test assertions in `test/portfolio_test.dart`
 - `[x]` Verify with `flutter analyze` and `flutter test`

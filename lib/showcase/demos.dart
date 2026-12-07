@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
 
+import '../demos/basera_ai_demo.dart';
 import '../demos/brew_bloom_demo.dart';
 import '../demos/build_guard_demo.dart';
 import '../demos/matjarkom_demo.dart';
 import '../demos/trustsafe_demo.dart';
+import '../demos/yalla_go_demo.dart';
 import 'model.dart';
 
-/// The four live demos plus the beat sheet the presenter drives.
+/// The live demos plus the beat sheet the presenter drives.
 List<DemoSpec> buildDemos() => const [
   matjarkom,
+  baseraAi,
+  yallaGo,
   buildGuard,
   brewBloom,
   trustSafe,
 ];
 
 Widget _matjarkom(BuildContext context, int step) => MatjarkomDemo(step: step);
+Widget _baseraAi(BuildContext context, int step) => BaseraAiDemo(step: step);
+Widget _yallaGo(BuildContext context, int step) => YallaGoDemo(step: step);
 Widget _buildGuard(BuildContext context, int step) =>
     BuildGuardDemo(step: step);
 Widget _brewBloom(BuildContext context, int step) => BrewBloomDemo(step: step);
@@ -144,6 +150,125 @@ const DemoSpec matjarkom = DemoSpec(
     ),
   ],
   builder: _matjarkom,
+);
+
+const DemoSpec baseraAi = DemoSpec(
+  id: 'basera_ai',
+  name: 'Bassera AI (بصيرة)',
+  category: 'ARTIFICIAL INTELLIGENCE · FEASIBILITY',
+  role: 'Flutter · FastAPI · ML',
+  accent: Color(0xFF00D4FF),
+  surface: Color(0xFF070B14),
+  stack: ['Flutter', 'FastAPI', 'ML', 'Firebase'],
+  headline:
+      'منصة تقييم جدوى المنتجات وحساب نسبة نجاح الإطلاق بالذكاء الاصطناعي',
+  subtitle: 'AI Feasibility & Product Launch Success Predictor',
+  pitch: 'Feasibility assessment & ML launch success predictor trained on over 165,000 product launch outcomes.',
+  steps: [
+    DemoStep(
+      screen: 'wizard',
+      label: 'Assessment wizard',
+      annotation:
+          '6-step guided profile assessment with financial and market inputs.',
+      techNote: 'Dynamic form state validation with real-time data completeness score calculation.',
+      speakerNote:
+          'We start by collecting project parameters to evaluate viability.',
+      hold: Duration(milliseconds: 3600),
+    ),
+    DemoStep(
+      screen: 'predicting',
+      label: 'ML inference pipeline',
+      annotation:
+          'Scikit-Learn DecisionTree pipeline executing via FastAPI backend.',
+      techNote: 'Asynchronous HTTP request passing tokenized feature vectors to joblib cached model.',
+      speakerNote: 'The backend evaluates campaign features against 165k historical launch outcomes.',
+      hold: Duration(milliseconds: 3800),
+    ),
+    DemoStep(
+      screen: 'score',
+      label: 'Success probability gauge',
+      annotation: '88% Launch Success Probability with key viability drivers.',
+      techNote: 'Interactive score gauge with risk factor segmentation.',
+      speakerNote: 'The model outputs an overall viability score with actionable driver recommendations.',
+      hold: Duration(milliseconds: 4000),
+    ),
+    DemoStep(
+      screen: 'economics',
+      label: 'Unit economics',
+      annotation: 'Break-even unit sales target, 42% profit margin, and ±10% sensitivity analysis.',
+      techNote: 'Computed unit metrics pass with optimistic, baseline, and conservative projections.',
+      speakerNote: 'Unit economics are benchmarked so founders know their target break-even volume.',
+      hold: Duration(milliseconds: 4000),
+    ),
+    DemoStep(
+      screen: 'pdf',
+      label: 'Arabic PDF report',
+      annotation: 'Executive Arabic PDF report preview generated via ReportLab & Jinja2.',
+      techNote: 'Streamed PDF byte buffer rendered in-app with share and download actions.',
+      speakerNote: 'Founders can download and share a localized executive Arabic feasibility report.',
+      hold: Duration(milliseconds: 3600),
+    ),
+  ],
+  builder: _baseraAi,
+);
+
+const DemoSpec yallaGo = DemoSpec(
+  id: 'yalla_go',
+  name: 'YallaGo (يلا جو)',
+  category: 'E-COMMERCE · RIDE & DELIVERY',
+  role: 'Flutter · BLoC · Hive',
+  accent: Color(0xFF00FF88),
+  surface: Color(0xFF090D16),
+  stack: ['Flutter', 'BLoC/Cubit', 'Hive', 'Firebase'],
+  headline: 'منصة متجر إلكتروني متكامل للعملاء ولوحة تحكم إدارية',
+  subtitle: 'Full-Featured E-Commerce Ecosystem & Admin Portal',
+  pitch: 'Cross-platform storefront with customer shopping app, RBAC admin control portal, and FCM notifications.',
+  steps: [
+    DemoStep(
+      screen: 'storefront',
+      label: 'Customer storefront',
+      annotation:
+          'Hero banners slider, thematic category grids, and instant search.',
+      techNote: 'Clean Architecture features split into customer, admin, and core modules.',
+      speakerNote: 'Customers experience a fast, responsive storefront with real-time category filtering.',
+      hold: Duration(milliseconds: 3600),
+    ),
+    DemoStep(
+      screen: 'admin_dashboard',
+      label: 'Admin control portal',
+      annotation:
+          'Role-Based Access Control (RBAC) routing to live store analytics.',
+      techNote: 'RBAC guards inspect user credentials to expose admin metrics and total revenue.',
+      speakerNote: 'Store administrators switch seamlessly to manage orders, products, and insights.',
+      hold: Duration(milliseconds: 3800),
+    ),
+    DemoStep(
+      screen: 'product_crud',
+      label: 'Product management',
+      annotation:
+          'Full product CRUD operations with image asset upload support.',
+      techNote: 'Dio HTTP client with pretty logging intercepters handling multipart image payloads.',
+      speakerNote: 'Admins can add, edit, or delete items instantly across store categories.',
+      hold: Duration(milliseconds: 3600),
+    ),
+    DemoStep(
+      screen: 'fcm',
+      label: 'Push notifications',
+      annotation: 'Live broadcast message dispatcher powered by Firebase Cloud Messaging.',
+      techNote: 'FCM payload builder triggering push notifications to active store customer tokens.',
+      speakerNote: 'Promotions and broadcast deals can be dispatched directly to all registered users.',
+      hold: Duration(milliseconds: 3800),
+    ),
+    DemoStep(
+      screen: 'cart_hive',
+      label: 'Offline Hive cart',
+      annotation: 'Shopping cart persistence backed by local Hive DB caching.',
+      techNote: 'Hive key-value box ensuring instant offline persistence across app restarts.',
+      speakerNote: 'Cart items persist locally so users never lose their items during offline sessions.',
+      hold: Duration(milliseconds: 3600),
+    ),
+  ],
+  builder: _yallaGo,
 );
 
 const DemoSpec buildGuard = DemoSpec(

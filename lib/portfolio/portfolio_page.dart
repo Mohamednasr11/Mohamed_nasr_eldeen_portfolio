@@ -1052,8 +1052,8 @@ class _CaseStudies extends StatelessWidget {
     return _SectionFrame(
       label: isArabic ? 'دراسات الحالة التفاعلية' : 'Interactive case studies',
       title: isArabic
-          ? 'أربعة تطبيقات متكاملة يمكنك تجربتها حية'
-          : 'Four real-world apps you can play through',
+          ? 'ستة تطبيقات متكاملة يمكنك تجربتها حية'
+          : 'Six real-world apps you can play through',
       intro: isArabic
           ? 'تعرض كل دراسة حالة تدفق التطبيق خطوة بخطوة، مع توضيح القرارات الهندسية وراء كل واجهة.'
           : 'Each case study replays an application’s key flow step-by-step, highlighting the architectural choices behind every screen.',

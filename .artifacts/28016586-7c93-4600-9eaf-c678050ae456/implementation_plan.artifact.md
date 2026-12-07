@@ -1,45 +1,43 @@
-# Creative Hero Redesign & Project Additions (Bassera & Yalla Go)
+# Interactive Case Study Demos for Bassera AI & YallaGo
 
-This plan outlines the implementation of removing the phone mockup from the Hero section, replacing it with a creative interactive Developer Impact & Value Showcase (Experience Stats, How I Help Companies, Core Tech), and adding two new production projects: **Bassera (بصيرة)** and **Yalla Go (يلا جو)**.
+This plan outlines adding **Bassera AI (بصيرة)** and **YallaGo (يلا جو)** as two fully interactive Flutter case study demos inside the portfolio's interactive showcase section.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> **Hero Section Overhaul:** We will remove the `LivePhone` mockup from the `_Hero` section and replace it with a **Creative Developer Value Showcase**:
-> 1. **Experience & Impact Stats Card**: Highlighting 2+ years of Flutter experience, 6+ projects delivered, 100% Clean Architecture & BLoC compliance.
-> 2. **How I Help Companies Card**: Explaining scalable architecture, AI/cloud integrations, offline-first data, and 60fps performance optimization.
-> 3. **Core Skills Card**: Quick-access interactive tech stack badges.
+> **Two New Interactive Case Study Demos:**
+> 1. **Bassera AI (بصيرة) Demo (`lib/demos/basera_ai_demo.dart`)**:
+>    - **Wizard Step**: 6-Step interactive project profile assessment.
+>    - **Inference Beat**: Animated Machine Learning pipeline status (Scikit-Learn model trained on 165k+ launches).
+>    - **Success Score Gauge**: Interactive Feasibility Score & Risk Analysis.
+>    - **Unit Economics**: Dynamic profit margin, break-even unit sales target, sensitivity analysis (±10%).
+>    - **Arabic PDF Export**: Simulated ReportLab Arabic PDF report generation.
+> 2. **YallaGo (يلا جو) Demo (`lib/demos/yalla_go_demo.dart`)**:
+>    - **Customer Storefront**: Interactive categories, search, and Hive offline cart.
+>    - **Admin Control Panel**: Live store metrics, sales revenue, and total order counts.
+>    - **Role-Based Routing (RBAC)**: Switching between Admin control portal and Customer app UI.
+>    - **Push Notifications (FCM)**: Live FCM broadcast notification dispatcher simulation.
 >
-> **Adding New Projects (Bassera & Yalla Go):**
-> 1. **Bassera (بصيرة)**: AI Computer Vision & Smart Accessibility Assistant app.
-> 2. **Yalla Go (يلا جو)**: Smart Ride-Hailing & Real-Time Delivery Tracking app.
-> Both projects will be added to `Profile.codeProjects`, `Profile.caseStudies` / featured listings, and skills evidence in English & Arabic.
+> Both demos will be registered in `demos.dart`, `profile_data.dart`, and `portfolio_page.dart` with interactive `LivePhone` preview widgets.
 
 ## Proposed Changes
 
-### [Component Name] Profile Data & New Projects (`lib/portfolio/profile_data.dart`)
-- Add **Bassera (بصيرة)** to `Profile.codeProjects` with full English & Arabic descriptions, feature bullet points, tech stack (`Flutter`, `BLoC`, `AI Vision`, `Clean Architecture`), and repository links.
-- Add **Yalla Go (يلا جو)** to `Profile.codeProjects` with full English & Arabic descriptions, feature bullet points, tech stack (`Flutter`, `Cubit`, `Google Maps/OSM`, `Firebase`, `Clean Architecture`), and repository links.
-- Update `Profile.skills` evidence references to include Bassera and Yalla Go.
+### Interactive Demos
+#### [NEW] [basera_ai_demo.dart](file:///D:/portfolio_live_showcase/lib/demos/basera_ai_demo.dart)
+- Create `BaseraAiDemo` widget with multi-step interactive screens (Wizard, Inference, Success Probability Gauge, Unit Economics, Arabic PDF report).
 
-### [Component Name] Hero Section Redesign (`lib/portfolio/portfolio_page.dart`)
-- Update `_Hero`:
-  - Remove `LivePhone` from the right side.
-  - Create `_HeroImpactGrid`: A creative 2-column or 3-card layout on the right side:
-    - **Experience & Metric Highlights** (`2+ Years Experience`, `6+ Projects`, `100% Clean Architecture`).
-    - **"How I Help Companies" Value Section** (Scalable Architecture, AI & Cloud Integrations, High Performance & Offline Persistence).
-    - **Interactive Tech Badges**.
+#### [NEW] [yalla_go_demo.dart](file:///D:/portfolio_live_showcase/lib/demos/yalla_go_demo.dart)
+- Create `YallaGoDemo` widget with multi-step interactive screens (Customer Storefront, Admin Control Dashboard, Product Management, Broadcast FCM Notifications, Offline Hive Cart).
 
-### [Component Name] Test Suite (`test/portfolio_test.dart`)
-- Update any layout tests or project count assertions to accommodate the new projects and Hero redesign.
-- Ensure all 87+ widget tests and layout checks pass 100%.
+#### [MODIFY] [demos.dart](file:///D:/portfolio_live_showcase/lib/showcase/demos.dart)
+- Register `baseraAi` and `yallaGo` in `buildDemos()` and export their step specs.
 
-## Verification Plan
+#### [MODIFY] [profile_data.dart](file:///D:/portfolio_live_showcase/lib/portfolio/profile_data.dart)
+- Add `basera_ai` and `yalla_go` into `Profile.caseStudies` so they appear seamlessly in the Interactive Case Studies grid.
 
-### Automated Tests
-- Run `flutter analyze` to ensure zero linter or compiler warnings.
-- Run `flutter test` to verify that all widget, layout, and responsive tests pass across all breakpoints (360px to 1440px).
+### Verification Plan
 
-### Manual Verification
-- Test the redesigned Hero section in desktop, tablet, and mobile views in both English and Arabic.
-- Verify Bassera and Yalla Go projects appear in the open-source projects section with full details and responsive styling.
+#### Automated Tests
+- Run `flutter analyze` to ensure zero linter/compiler issues.
+- Update `test/portfolio_test.dart` to verify all 6 case studies lay out cleanly across all breakpoints (360px to 1440px).
+- Run `flutter test` to verify all widget and layout tests pass 100%.

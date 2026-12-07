@@ -1,23 +1,25 @@
-# Creative Hero Value Showcase & Project Additions (Bassera & YallaGo) Walkthrough
+# Interactive Case Study Demos for Bassera AI & YallaGo Walkthrough
 
-We have successfully overhauled the Hero section into an interactive Developer Value & Impact Showcase (removing the phone frame) and added your two production projects **Bassera AI (بصيرة)** and **YallaGo (يلا جو)**.
+We have successfully built and integrated two new interactive Flutter case study demos for **Bassera AI (بصيرة)** and **YallaGo (يلا جو)** into the live interactive showcase section.
 
 ## Changes Made
 
-### 1. Hero Section Value & Impact Showcase ([portfolio_page.dart](file:///D:/portfolio_live_showcase/lib/portfolio/portfolio_page.dart))
-- **Removed Phone Frame**: Cleared the right side of `_Hero` to eliminate visual clutter.
-- **Author Badge**: Integrated your photo avatar, role badge, and location tag into a neat header badge row.
-- **Experience & Impact Card**: Showcasing `2+ Years Exp.`, `7+ Real Projects`, and `100% Clean Architecture & BLoC`.
-- **"How I Help Companies & Teams" Card**: Highlighting Scalable Architecture, AI & Cloud Integrations (FastAPI, Firebase, REST, WebSockets), and High Performance 60fps UI with offline Hive/SQLite persistence.
+### 1. Bassera AI Interactive Demo ([basera_ai_demo.dart](file:///D:/portfolio_live_showcase/lib/demos/basera_ai_demo.dart))
+- **Beat 0 (Wizard)**: 6-step project assessment wizard with financial and market inputs.
+- **Beat 1 (Inference Pipeline)**: Animated Scikit-Learn DecisionTree model pipeline trained on 165,000+ launches.
+- **Beat 2 (Success Probability Gauge)**: Interactive 88% launch success probability gauge with key drivers.
+- **Beat 3 (Unit Economics)**: Profit margin breakdown (42%), break-even unit sales target (210 units), and ±10% financial sensitivity analysis.
+- **Beat 4 (Arabic PDF Export)**: Simulated ReportLab Arabic PDF executive report generator with download & share actions.
 
-### 2. Project Additions: Bassera AI & YallaGo ([profile_data.dart](file:///D:/portfolio_live_showcase/lib/portfolio/profile_data.dart))
-- **Bassera AI (بصيرة)**:
-  - Added full project record with English & Arabic summaries, ML product launch predictor features (165,000+ dataset model), unit economics assessment wizard, and FastAPI Python backend + ReportLab Arabic PDF report streaming.
-- **YallaGo (يلا جو)**:
-  - Added full project record with customer shopping app, Admin Control Panel portal, Role-Based Access Control (RBAC), BLoC/Cubit + GetIt Clean Architecture, and Hive local storage.
-- **Skills Evidence**: Updated all skill groups to reference Bassera AI and YallaGo.
+### 2. YallaGo Interactive Demo ([yalla_go_demo.dart](file:///D:/portfolio_live_showcase/lib/demos/yalla_go_demo.dart))
+- **Beat 0 (Customer Storefront)**: Interactive hero banner slider, category grids, and product search.
+- **Beat 1 (Admin Control Portal)**: Role-Based Access Control (RBAC) portal with live sales analytics ($12,480) and order counts.
+- **Beat 2 (Product CRUD Management)**: Admin product management form with image upload status.
+- **Beat 3 (Push Notifications Broadcaster)**: FCM broadcast notification dispatcher with instant audience delivery.
+- **Beat 4 (Offline Hive Cart)**: Local Hive DB shopping cart caching with total balance calculation.
 
-### 3. Verification & CI Standards
-- Formatted all Dart files (`dart format`).
+### 3. Registration & Verification ([demos.dart](file:///D:/portfolio_live_showcase/lib/showcase/demos.dart), [profile_data.dart](file:///D:/portfolio_live_showcase/lib/portfolio/profile_data.dart))
+- Registered `baseraAi` and `yallaGo` in `buildDemos()` and `Profile.caseStudies`.
+- Formatted all Dart source files (`dart format`).
 - Verified `flutter analyze` -> `No issues found!`.
-- Verified `flutter test` -> `All 87 tests passed!`.
+- Verified `flutter test` -> `All 112 tests passed!`.

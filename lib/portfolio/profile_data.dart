@@ -130,6 +130,20 @@ abstract final class Profile {
       ],
     ),
     CaseStudyInfo(
+      demoId: 'basera_ai',
+      previewStep: 2,
+      source: 'AI-powered product feasibility assistant with Scikit-Learn ML pipeline & Arabic PDF exports.',
+      sourceAr: 'منصة تقييم جدوى المنتجات وحساب نسبة نجاح الإطلاق بالذكاء الاصطناعي وتقارير PDF عربية.',
+      links: [WebLink('Source code', baseraRepo)],
+    ),
+    CaseStudyInfo(
+      demoId: 'yalla_go',
+      previewStep: 1,
+      source: 'Production-ready e-commerce ecosystem featuring customer shopping app & RBAC Admin portal.',
+      sourceAr: 'متجر إلكتروني شامل مع لوحة تحكم إدارية (Admin Panel) ونظام صلاحيات محكم.',
+      links: [WebLink('Source code', yallaGoRepo)],
+    ),
+    CaseStudyInfo(
       demoId: 'build_guard',
       previewStep: 0,
       source:
