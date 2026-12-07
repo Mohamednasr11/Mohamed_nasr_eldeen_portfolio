@@ -611,12 +611,14 @@ class _Stage extends StatelessWidget {
         final panelWidth = math.min(deviceWidth + 70, box.maxWidth - 24);
         final isScreenshotOnly =
             c.demo.id == 'basera_ai' || c.demo.id == 'yalla_go';
+        final screenWidth = math.min(box.maxWidth - 48, 860.0);
+        final screenHeight = math.min(box.maxHeight - 80, 620.0);
         final device = isScreenshotOnly
             ? SizedBox(
-                width: deviceWidth,
-                height: frameHeight,
+                width: screenWidth,
+                height: screenHeight,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(16),
                   child: c.demo.builder(context, c.stepIndex),
                 ),
               )

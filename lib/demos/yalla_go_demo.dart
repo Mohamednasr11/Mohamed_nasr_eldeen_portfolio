@@ -42,7 +42,7 @@ class YallaGoDemo extends StatelessWidget {
         screenKey: screen,
         child: Image.network(
           url,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           errorBuilder: (context, _, _) => FakeImage(
             size: const Size(double.infinity, double.infinity),
             from: const Color(0xFF1F2937),

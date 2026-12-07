@@ -41,7 +41,7 @@ class BaseraAiDemo extends StatelessWidget {
         screenKey: screen,
         child: Image.network(
           url,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           errorBuilder: (context, _, _) => FakeImage(
             size: const Size(double.infinity, double.infinity),
             from: const Color(0xFF0F172A),
