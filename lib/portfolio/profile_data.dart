@@ -90,8 +90,8 @@ class Highlight {
 
 abstract final class Profile {
   static const name = 'Mohamed Nasr Eldeen';
-  static const role = ' Flutter Developer';
-  static const roleAr = 'مطور فلاتر ';
+  static const role = 'Flutter Developer';
+  static const roleAr = 'مطور فلاتر';
 
   static const intro =
       'Passionate Flutter Developer and Computer Science undergraduate at '
@@ -114,6 +114,9 @@ abstract final class Profile {
   static const matjarkomRepo =
       'https://github.com/Mo-Nasr-Eldeen/ITI-Final-Project';
   static const matjarkomLive = 'https://iti-final-project-w77f.vercel.app/';
+
+  static const baseraRepo = 'https://github.com/Mohamednasr11/basera-ai';
+  static const yallaGoRepo = 'https://github.com/Mohamednasr11/yalla_go_app';
 
   static const caseStudies = [
     CaseStudyInfo(
@@ -149,9 +152,59 @@ abstract final class Profile {
 
   static const codeProjects = [
     CodeProject(
+      name: 'Bassera AI (بصيرة)',
+      summary: 'AI-powered product feasibility assistant & launch success predictor.',
+      summaryAr:
+          'منصة تقييم جدوى المنتجات وحساب نسبة نجاح الإطلاق بالذكاء الاصطناعي.',
+      points: [
+        'Machine learning prediction pipeline trained on over 165,000 real product launch outcomes.',
+        '6-step interactive project assessment wizard calculating unit economics & profit margins.',
+        'FastAPI Python backend + Flutter client with Firebase Auth and automated Arabic PDF report streaming.',
+      ],
+      pointsAr: [
+        'خوارزمية ذكاء اصطناعي مدربة على أكثر من 165 ألف حالة إطلاق منتجات للتنبؤ بنسبة النجاح.',
+        'معالج تقييم تفاعلي 6 خطوات لحساب المبيعات ومؤشرات الربحية (Unit Economics).',
+        'خادم FastAPI وواجهة Flutter مع مصادقة Firebase وإنشاء تقارير PDF باللغة العربية.',
+      ],
+      stack: [
+        'Flutter',
+        'FastAPI',
+        'Scikit-Learn',
+        'Firebase Auth',
+        'ReportLab',
+        'Dio',
+      ],
+      links: [WebLink('Repository', baseraRepo)],
+    ),
+    CodeProject(
+      name: 'YallaGo (يلا جو)',
+      summary: 'Full-featured e-commerce ecosystem with customer shopping app & admin control portal.',
+      summaryAr: 'منصة متجر إلكتروني متكاملة للعملاء مع لوحة تحكم إدارية (Admin Panel) شاملة.',
+      points: [
+        'Clean Architecture with BLoC/Cubit, GetIt dependency injection, and modular feature architecture.',
+        'Role-Based Access Control (RBAC) separating Admin portal features from Customer shopping flows.',
+        'Local Hive DB caching, REST API integration with Dio, and Firebase Cloud Messaging push notifications.',
+      ],
+      pointsAr: [
+        'معمارية Clean Architecture مع BLoC/Cubit وحقن التبعيات بـ GetIt وموديولات مستقلة.',
+        'نظام صلاحيات (RBAC) يفصل بين واجهة العملاء ولوحة تحكم الـ Admin بالكامل.',
+        'تخزين محلي بـ Hive DB مع اتصالات REST API وإشعارات Firebase الحية.',
+      ],
+      stack: [
+        'Flutter',
+        'BLoC / Cubit',
+        'Clean Architecture',
+        'Hive',
+        'Firebase FCM',
+        'GetIt',
+        'Dio',
+      ],
+      links: [WebLink('Repository', yallaGoRepo)],
+    ),
+    CodeProject(
       name: 'Matjarkom',
       summary: 'Advanced e-commerce ecosystem featuring an integrated AI shopping assistant.',
-      summaryAr: 'منصة تجارة إلكترونية متقدمة تضم مساعد تسوق ذكي مدعوم بالذكاء الاصطناعي.',
+      summaryAr: 'منصة تجارة إلكترونية متتقدمة تضم مساعد تسوق ذكي مدعوم بالذكاء الاصطناعي.',
       points: [
         'AI shopping assistant chat workflow powered by n8n automation.',
         'Scalable BLoC and HydratedCubit state management with Clean Architecture.',
@@ -274,21 +327,22 @@ abstract final class Profile {
         'MVVM',
         'get_it',
       ],
-      'Matjarkom, Fitness Tracker, Meals App',
-      'متجرك، متتبع اللياقة، تطبيق الوجبات',
+      'Bassera AI, YallaGo, Matjarkom, Fitness Tracker',
+      'بصيرة، يلا جو، متجرك، متتبع اللياقة',
     ),
     SkillGroup(
       'Data & Cloud',
       'البيانات والسحاب',
       [
-        'Firebase Auth/Firestore',
+        'Firebase Auth/Firestore/FCM',
+        'Hive DB',
         'SQLite / sqflite',
-        'SharedPreferences',
+        'FastAPI Python',
         'n8n AI Agents',
         'OpenStreetMap',
       ],
-      'Matjarkom, Fitness Tracker',
-      'متجرك، متتبع اللياقة',
+      'Bassera AI, YallaGo, Matjarkom, Fitness Tracker',
+      'بصيرة، يلا جو، متجرك، متتبع اللياقة',
     ),
     SkillGroup(
       'Navigation & UI',
@@ -300,8 +354,8 @@ abstract final class Profile {
         'Custom Painters',
         'RTL / Arabic Typography',
       ],
-      'Meals App, Fitness Tracker, Portfolio',
-      'تطبيق الوجبات، متتبع اللياقة، معرض الأعمال',
+      'YallaGo, Meals App, Fitness Tracker, Portfolio',
+      'يلا جو، تطبيق الوجبات، متتبع اللياقة، معرض الأعمال',
     ),
     SkillGroup(
       'Testing & DevOps',
@@ -313,15 +367,20 @@ abstract final class Profile {
         'Git & GitHub',
         'Vercel Deployment',
       ],
-      'Fitness Tracker, Portfolio',
-      'متتبع اللياقة، معرض الأعمال',
+      'Bassera AI, YallaGo, Fitness Tracker, Portfolio',
+      'بصيرة، يلا جو، متتبع اللياقة، معرض الأعمال',
     ),
     SkillGroup(
-      'Computer Science',
-      'علوم الحاسب',
-      ['A* Search', 'Greedy Best-First', 'Heuristics', 'Algorithm Analysis'],
-      'Smart Route Finder',
-      'مكتشف المسارات الذكي',
+      'Computer Science & AI',
+      'علوم الحاسب والذكاء الاصطناعي',
+      [
+        'Machine Learning Pipelines',
+        'A* Search',
+        'Greedy Best-First',
+        'Heuristics',
+      ],
+      'Bassera AI, Smart Route Finder',
+      'بصيرة، مكتشف المسارات الذكي',
     ),
   ];
 

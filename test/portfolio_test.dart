@@ -22,6 +22,8 @@ const verifiedUrls = {
   'https://github.com/Mohamednasr11/smart_route_finder',
   'https://github.com/Mo-Nasr-Eldeen/ITI-Final-Project',
   'https://iti-final-project-w77f.vercel.app/',
+  'https://github.com/Mohamednasr11/basera-ai',
+  'https://github.com/Mohamednasr11/yalla_go_app',
   'mailto:mohamed.nasr.flutter@gmail.com',
 };
 

@@ -181,8 +181,8 @@ class _NavBar extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 34,
-              height: 34,
+              width: 38,
+              height: 38,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: Show.accent, width: 2),
@@ -192,7 +192,7 @@ class _NavBar extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 10),
             if (!veryNarrow) ...[
               Expanded(
                 child: Text(
@@ -594,8 +594,8 @@ class _Hero extends StatelessWidget {
     final authorBadge = Row(
       children: [
         Container(
-          width: narrow ? 260 : 240,
-          height: narrow ? 260 : 240,
+          width: narrow ? 52 : 60,
+          height: narrow ? 52 : 60,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(color: Show.accent, width: 2.5),
@@ -740,20 +740,123 @@ class _Hero extends StatelessWidget {
       ],
     );
 
-    final phoneSection = Column(
-      mainAxisSize: MainAxisSize.min,
+    final impactShowcase = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LivePhone(demo: demo, step: 2, width: narrow ? 250 : 290),
-        const SizedBox(height: 14),
-        Text(
-          isArabic
-              ? 'ويدجتس فلاتر حية وليست صورة. انقر للتجربة.'
-              : 'Live Flutter widgets. Tap to play case study.',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: isArabic ? 'Cairo' : Show.body,
-            color: Show.getMuted(isDark),
-            fontSize: 13,
+        // Card 1: Key Metrics & Experience
+        _Card(
+          isDark: isDark,
+          accent: Show.accent,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.bolt_rounded, color: Show.accent, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      isArabic ? 'خبرة وتأثير' : 'Experience & Impact',
+                      style: ShowType.heading.copyWith(
+                        color: Show.getText(isDark),
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                alignment: WrapAlignment.spaceAround,
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  _MetricStat(
+                    value: '2+',
+                    label: isArabic ? 'سنوات خبرة' : 'Years Exp.',
+                    isArabic: isArabic,
+                    isDark: isDark,
+                  ),
+                  _MetricStat(
+                    value: '7+',
+                    label: isArabic ? 'مشاريع حقيقية' : 'Projects',
+                    isArabic: isArabic,
+                    isDark: isDark,
+                  ),
+                  _MetricStat(
+                    value: '100%',
+                    label: isArabic ? 'Clean & BLoC' : 'Clean Arch',
+                    isArabic: isArabic,
+                    isDark: isDark,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        // Card 2: How I Help Companies
+        _Card(
+          isDark: isDark,
+          accent: Show.accent2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(
+                    Icons.rocket_launch_rounded,
+                    color: Show.accent2,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      isArabic
+                          ? 'كيف أساعد الشركات والفرق؟'
+                          : 'How I Help Companies & Teams',
+                      style: ShowType.heading.copyWith(
+                        color: Show.getText(isDark),
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              _ValueBullet(
+                title: isArabic
+                    ? 'معمارية برمجية قابلة للتوسع'
+                    : 'Scalable Architecture',
+                body: isArabic
+                    ? 'كود نظيف (Clean Arch & BLoC) سهل التطوير والصيانة.'
+                    : 'Modular Clean Architecture & BLoC code built to scale.',
+                isArabic: isArabic,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 8),
+              _ValueBullet(
+                title: isArabic
+                    ? 'تكامل الذكاء الاصطناعي والسحاب'
+                    : 'AI & Cloud Integration',
+                body: isArabic
+                    ? 'ربط خوادم FastAPI، الذكاء الاصطناعي، و Firebase بسلاسة.'
+                    : 'Connecting FastAPI ML pipelines, REST APIs, & Firebase.',
+                isArabic: isArabic,
+                isDark: isDark,
+              ),
+              const SizedBox(height: 8),
+              _ValueBullet(
+                title: isArabic
+                    ? 'أداء عالي وتخزين محلي'
+                    : 'High Performance & Offline Data',
+                body: isArabic
+                    ? 'تطبيقات سريعة بأداء 60fps مع قواعد Hive/SQLite.'
+                    : 'Smooth 60fps UI with Hive & SQLite offline persistence.',
+                isArabic: isArabic,
+                isDark: isDark,
+              ),
+            ],
           ),
         ),
       ],
@@ -769,15 +872,117 @@ class _Hero extends StatelessWidget {
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Expanded(child: copy),
-                      const SizedBox(width: 48),
-                      phoneSection,
+                      Expanded(flex: 5, child: copy),
+                      const SizedBox(width: 40),
+                      Expanded(flex: 4, child: impactShowcase),
                     ],
                   )
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [copy, const SizedBox(height: 48), phoneSection],
+                    children: [
+                      copy,
+                      const SizedBox(height: 40),
+                      impactShowcase,
+                    ],
                   ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MetricStat extends StatelessWidget {
+  const _MetricStat({
+    required this.value,
+    required this.label,
+    required this.isArabic,
+    required this.isDark,
+  });
+
+  final String value;
+  final String label;
+  final bool isArabic;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            fontFamily: Show.display,
+            color: Show.accent,
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: TextStyle(
+            fontFamily: isArabic ? 'Cairo' : Show.body,
+            color: Show.getMuted(isDark),
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ValueBullet extends StatelessWidget {
+  const _ValueBullet({
+    required this.title,
+    required this.body,
+    required this.isArabic,
+    required this.isDark,
+  });
+
+  final String title;
+  final String body;
+  final bool isArabic;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(top: 4, right: 8, left: 2),
+          child: Icon(
+            Icons.check_circle_rounded,
+            color: Show.accent3,
+            size: 16,
+          ),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  fontFamily: isArabic ? 'Cairo' : Show.body,
+                  color: Show.getText(isDark),
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13.5,
+                ),
+              ),
+              Text(
+                body,
+                style: TextStyle(
+                  fontFamily: isArabic ? 'Cairo' : Show.body,
+                  color: Show.getMuted(isDark),
+                  fontSize: 12.5,
+                  height: 1.4,
+                ),
+              ),
+            ],
           ),
         ),
       ],
