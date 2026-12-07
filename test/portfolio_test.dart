@@ -25,6 +25,7 @@ const verifiedUrls = {
   'https://github.com/Mohamednasr11/basera-ai',
   'https://github.com/Mohamednasr11/yalla_go_app',
   'mailto:mohamed.nasr.flutter@gmail.com',
+  'https://wa.me/2010960743334',
 };
 
 void main() {
@@ -197,7 +198,7 @@ void main() {
     );
     expect(html, contains('property="og:image"'));
     expect(html, contains('name="twitter:card"'));
-    expect(html, contains('_flutter.loader.loadEntrypoint'));
+    expect(html, contains('flutter_bootstrap.js'));
     expect(html, isNot(contains('A new Flutter project.')));
     final image = File('web/social-preview.png').readAsBytesSync();
     expect(image.take(8).toList(), [137, 80, 78, 71, 13, 10, 26, 10]);

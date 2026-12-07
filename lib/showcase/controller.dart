@@ -10,7 +10,7 @@ import 'model.dart';
 /// to any beat and the live UI is always consistent with the notes panel.
 class PresentationController extends ChangeNotifier {
   PresentationController({required this.demos, TimerFactory? timerFactory})
-      : _timerFactory = timerFactory ?? _wallClock {
+    : _timerFactory = timerFactory ?? _wallClock {
     _schedule();
   }
 
@@ -21,6 +21,7 @@ class PresentationController extends ChangeNotifier {
   final TimerFactory _timerFactory;
 
   Timer? _timer;
+  bool _disposed = false;
   int _demoIndex = 0;
   int _stepIndex = 0;
   bool _playing = false;
@@ -138,9 +139,8 @@ class PresentationController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Duration get remainingHold => Duration(
-        milliseconds: (step.hold.inMilliseconds / _speed).round(),
-      );
+  Duration get remainingHold =>
+      Duration(milliseconds: (step.hold.inMilliseconds / _speed).round());
 
   void _schedule() {
     _cancel();
@@ -149,8 +149,14 @@ class PresentationController extends ChangeNotifier {
     _timer = _timerFactory(ms, _onTick);
   }
 
+  @override
+  void notifyListeners() {
+    if (_disposed) return;
+    super.notifyListeners();
+  }
+
   void _onTick() {
-    if (!_playing) return;
+    if (_disposed || !_playing) return;
     next();
   }
 
@@ -161,6 +167,7 @@ class PresentationController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _cancel();
     super.dispose();
   }
