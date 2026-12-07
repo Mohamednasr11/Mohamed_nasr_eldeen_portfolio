@@ -606,7 +606,8 @@ class _Hero extends StatelessWidget {
                 offset: const Offset(0, 4),
               ),
             ],
-            image: const DecorationImage(scale:100,
+            image: const DecorationImage(
+              scale: 100,
               image: AssetImage('assets/ME/me.png'),
               fit: BoxFit.cover,
             ),
