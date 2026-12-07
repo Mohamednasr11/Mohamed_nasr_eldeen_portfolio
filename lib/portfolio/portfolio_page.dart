@@ -1087,6 +1087,37 @@ class _CaseStudies extends StatelessWidget {
   }
 }
 
+class _DirectScreenshotPreview extends StatelessWidget {
+  const _DirectScreenshotPreview({
+    required this.url,
+    required this.fallbackIcon,
+  });
+
+  final String url;
+  final IconData fallbackIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        width: 130,
+        height: 260,
+        child: Image.network(
+          url,
+          fit: BoxFit.cover,
+          errorBuilder: (context, _, _) => Container(
+            color: const Color(0xFF1E293B),
+            child: Center(
+              child: Icon(fallbackIcon, color: Show.accent, size: 36),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _CaseStudyCard extends StatelessWidget {
   const _CaseStudyCard({
     required this.demo,
@@ -1160,6 +1191,11 @@ class _CaseStudyCard extends StatelessWidget {
         ),
       ],
     );
+    final isDirectScreenshot = demo.id == 'basera_ai' || demo.id == 'yalla_go';
+    final screenshotUrl = demo.id == 'basera_ai'
+        ? 'https://raw.githubusercontent.com/Mohamednasr11/basera-ai/main/App-ScreenShots/mobile/Shot%20(7).png'
+        : 'https://raw.githubusercontent.com/Mohamednasr11/yalla_go_app/main/App-ScreenShots/customer/Shot.png';
+
     return _Card(
       accent: demo.accent,
       isDark: isDark,
@@ -1169,11 +1205,16 @@ class _CaseStudyCard extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(right: 20),
-                  child: LivePhone(
-                    demo: demo,
-                    step: info.previewStep,
-                    width: 140,
-                  ),
+                  child: isDirectScreenshot
+                      ? _DirectScreenshotPreview(
+                          url: screenshotUrl,
+                          fallbackIcon: Icons.phone_iphone_rounded,
+                        )
+                      : LivePhone(
+                          demo: demo,
+                          step: info.previewStep,
+                          width: 140,
+                        ),
                 ),
                 Expanded(child: text),
               ],

@@ -1,6 +1,4 @@
-- `[x]` Create implementation plan and obtain user approval for interactive case studies (Bassera AI & YallaGo)
-- `[x]` Create `lib/demos/basera_ai_demo.dart` with interactive wizard, ML gauge, unit economics, and Arabic PDF streaming beats
-- `[x]` Create `lib/demos/yalla_go_demo.dart` with interactive storefront, Admin RBAC panel, FCM broadcaster, and Hive cart beats
-- `[x]` Register new demos in `lib/showcase/demos.dart` and `lib/portfolio/profile_data.dart`
-- `[x]` Update test assertions in `test/portfolio_test.dart`
-- `[x]` Verify with `flutter analyze` and `flutter test`
+- `[x]` Create implementation plan and obtain user approval for fully interactive UI case study demos (Bassera AI & YallaGo)
+- `[/]` Re-implement `lib/demos/basera_ai_demo.dart` with stateful interactive wizard, animated ML pipeline, gauge, economics, and Arabic PDF report
+- `[ ]` Re-implement `lib/demos/yalla_go_demo.dart` with stateful interactive storefront, RBAC admin panel, product CRUD, FCM notifications, and Hive cart
+- `[ ]` Verify with `flutter analyze` and `flutter test`
