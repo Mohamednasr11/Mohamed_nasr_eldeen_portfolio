@@ -609,10 +609,21 @@ class _Stage extends StatelessWidget {
             ? 1.0
             : ((box.maxHeight - 32) / frameHeight).clamp(.7, 1.0);
         final panelWidth = math.min(deviceWidth + 70, box.maxWidth - 24);
-        final device = DeviceFrame(
-          width: deviceWidth,
-          child: c.demo.builder(context, c.stepIndex),
-        );
+        final isScreenshotOnly =
+            c.demo.id == 'basera_ai' || c.demo.id == 'yalla_go';
+        final device = isScreenshotOnly
+            ? SizedBox(
+                width: deviceWidth,
+                height: frameHeight,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: c.demo.builder(context, c.stepIndex),
+                ),
+              )
+            : DeviceFrame(
+                width: deviceWidth,
+                child: c.demo.builder(context, c.stepIndex),
+              );
 
         return SingleChildScrollView(
           padding: EdgeInsets.symmetric(vertical: wide ? 0 : 16),
