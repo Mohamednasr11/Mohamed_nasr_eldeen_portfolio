@@ -187,7 +187,7 @@ class _NavBar extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: Show.accent, width: 2),
                 image: const DecorationImage(
-                  image: AssetImage('assets/ME/me.jpg'),
+                  image: AssetImage('assets/ME/me.png'),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -607,7 +607,7 @@ class _Hero extends StatelessWidget {
               ),
             ],
             image: const DecorationImage(
-              image: AssetImage('assets/ME/me.jpg'),
+              image: AssetImage('assets/ME/me.png'),
               fit: BoxFit.cover,
             ),
           ),
@@ -724,6 +724,11 @@ class _Hero extends StatelessWidget {
                   fontSize: 15,
                 ),
               ),
+            ),
+            LinkButton(
+              label: isArabic ? 'واتساب' : 'WhatsApp',
+              url: 'https://wa.me/2010960743334',
+              icon: Icons.chat_bubble_outline_rounded,
             ),
             LinkButton(
               label: 'GitHub',
