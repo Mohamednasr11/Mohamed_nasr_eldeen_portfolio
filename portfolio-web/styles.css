@@ -790,3 +790,14 @@ html[data-theme="light"] .theme-toggle .tt-sun{display:none}
 @media (max-width:820px){
   .bar-in .nav-link[aria-current],.bar-in .nav-link.is-active{background:transparent;color:var(--cyan);box-shadow:inset 0 -2px 0 var(--cyan);border-radius:0}
 }
+
+/* ---------- project card: the live slot ---------- */
+a.pcard-media{display:block;position:relative;text-decoration:none}
+a.pcard-media img{transition:transform .6s var(--ease),filter .4s ease}
+a.pcard-media:hover img,a.pcard-media:focus-visible img{transform:scale(1.035)}
+.pcard-go{position:absolute;inset-block-start:12px;inset-inline-start:12px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:rgba(229,38,44,.92);color:#fff;opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .3s var(--ease)}
+.pcard-go .arr{width:15px;height:15px}
+a.pcard-media:hover .pcard-go,a.pcard-media:focus-visible .pcard-go{opacity:1;transform:none}
+.link-arrow--soon{color:var(--ink-3);cursor:default;opacity:.75}
+.link-arrow--soon .arr{display:none}
