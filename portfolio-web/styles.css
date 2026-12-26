@@ -11,14 +11,7 @@
 @font-face{font-family:'DM Sans';src:url(assets/fonts/DMSans-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'DM Sans';src:url(assets/fonts/DMSans-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'DM Sans';src:url(assets/fonts/DMSans-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:Cairo;src:url(assets/fonts/Cairo-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Cairo;src:url(assets/fonts/Cairo-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Cairo;src:url(assets/fonts/Cairo-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:Cairo;src:url(assets/fonts/Cairo-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Cairo;src:url(assets/fonts/Cairo-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:'Noto Sans Arabic';src:url(assets/fonts/NotoSansArabic-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Noto Sans Arabic';src:url(assets/fonts/NotoSansArabic-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Noto Sans Arabic';src:url(assets/fonts/NotoSansArabic-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Rubik;src:url(assets/fonts/Rubik-Arabic.woff2) format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'Plex Mono';src:url(assets/fonts/IBMPlexMono-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Plex Mono';src:url(assets/fonts/IBMPlexMono-500.woff2) format('woff2');font-weight:500;font-display:swap}
 
@@ -40,8 +33,8 @@
   --font-d:Syne,'DM Sans',system-ui,sans-serif;
   --font-b:'DM Sans',system-ui,sans-serif;
   --font-m:'Plex Mono',ui-monospace,monospace;
-  --font-ar-d:Cairo,'Noto Sans Arabic',system-ui,sans-serif;
-  --font-ar-b:'Noto Sans Arabic',Cairo,system-ui,sans-serif;
+  --font-ar-d:Rubik,'Noto Sans Arabic',system-ui,sans-serif;
+  --font-ar-b:Rubik,'Noto Sans Arabic',system-ui,sans-serif;
   --wrap:1280px;
   --pad:clamp(18px,4.5vw,64px);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -839,3 +832,26 @@ a.pcard-media:hover .pcard-go,a.pcard-media:focus-visible .pcard-go{opacity:1;tr
 .app-board:focus-visible{box-shadow:0 0 0 2px var(--cyan)}
 .app-board .app-stage{border-radius:18px;background:var(--deep);aspect-ratio:auto;height:100%}
 .app-board .app-shot{object-fit:contain;object-position:50% 50%}
+
+/* ---------- sound toggle ---------- */
+.sound-toggle{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:999px;border:1px solid var(--line-2);background:var(--glass);color:var(--ink-2);cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.sound-toggle:hover{border-color:var(--line-3);color:var(--cyan);background:rgba(229,38,44,.05)}
+.sound-toggle:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.sound-toggle svg{width:15px;height:15px;display:block}
+.sound-toggle .st-on{display:none}
+.sound-toggle[aria-pressed="true"]{color:var(--cyan);border-color:var(--line-3)}
+.sound-toggle[aria-pressed="true"] .st-on{display:block}
+.sound-toggle[aria-pressed="true"] .st-off{display:none}
+
+/* ---------- magnetic pills + language crossfade ---------- */
+.btn{transition:transform .22s var(--ease),color .3s,border-color .3s,background .3s}
+body{transition:opacity .2s ease}
+html.is-leaving body{opacity:0}
+@media (prefers-reduced-motion: reduce){body{transition:none}.btn{transition:color .3s,border-color .3s,background .3s}}
+
+/* ---------- layer map spine, drawn with scroll ---------- */
+.layers-map{position:relative;--spine:0}
+.layers-map::before,.layers-map::after{content:'';position:absolute;inset-block:8px;inset-inline-start:0;width:1px;pointer-events:none}
+.layers-map::before{background:var(--line)}
+.layers-map::after{background:var(--cyan);opacity:.8;transform:scaleY(var(--spine));transform-origin:top}
+@media (prefers-reduced-motion: reduce){.layers-map::after{transform:scaleY(1)}}
