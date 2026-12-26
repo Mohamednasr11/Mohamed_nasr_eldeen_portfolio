@@ -411,6 +411,7 @@ table{border-collapse:collapse;width:100%}
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--line);padding-block:22px;margin-top:clamp(30px,4vw,50px)}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot-in--solo{justify-content:flex-end}
 .foot-note{color:var(--ink-3);font-size:12.5px;max-width:66ch}
 [dir=rtl] .foot-note{font-size:13px;line-height:1.8}
 .foot-actions{display:flex;gap:18px;flex-wrap:wrap}
@@ -662,7 +663,7 @@ body{
 .sec-thumb{display:block;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--panel-3);box-shadow:var(--glow)}
 .sec-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .sec-mod--thumb .sec-line{margin-top:2px}
-@media (max-width:560px){.sec-mod--thumb{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.sec-mod--thumb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:10px}.sec-mod--thumb .sec-thumb{grid-column:1;grid-row:1;width:100%;max-width:220px;aspect-ratio:16/10}.sec-mod--thumb .sec-line{grid-column:1;grid-row:2}.sec-mod--thumb .sec-sum{grid-column:1;grid-row:3}}
 
 /* ---------- hero typewriter ---------- */
 .hero-role{display:block;min-height:1.6em}
