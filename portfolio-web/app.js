@@ -3,17 +3,94 @@ const doc = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = () => typeof window.gsap !== 'undefined';
 
+/* ---------- loading screen ----------
+   Counts real readiness, never a fixed timer: each gate is something that must
+   actually be finished before 100 shows. Every gate settles on failure too, and
+   there are two backstops (a hard cap here, an inline timer in the page) so a
+   broken asset can never leave the overlay covering the site. */
+function startLoader() {
+  const el = document.getElementById('loader');
+  if (!el) return Promise.resolve();
+  const num = el.querySelector('[data-lnum]');
+  const rule = el.querySelector('[data-lrule]');
+
+  const paint = (v) => {
+    const p = Math.max(0, Math.min(100, Math.round(v)));
+    if (num) num.textContent = String(p);
+    if (rule) rule.style.transform = `scaleX(${(p / 100).toFixed(4)})`;
+    el.setAttribute('aria-valuenow', String(p));
+  };
+  paint(0);
+
+  const tasks = [];
+  const add = (weight, promise) => {
+    const t = { weight, ok: false };
+    tasks.push(t);
+    Promise.resolve(promise).then(
+      () => { t.ok = true; },
+      () => { t.ok = true; }
+    );
+  };
+
+  add(14, new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  add(18, document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve());
+
+  const photo = document.querySelector('.plate-photo');
+  add(24, photo && photo.decode ? photo.decode().catch(() => {}) : Promise.resolve());
+
+  add(24, new Promise((r) => {
+    let n = 0;
+    const tick = () => {
+      if (window.__paintStack && n > 2) return r();
+      if ((n += 1) > 180) return r();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }));
+
+  add(20, new Promise((r) => {
+    if (document.readyState === 'complete') r();
+    else addEventListener('load', r, { once: true });
+  }));
+
+  const total = tasks.reduce((a, t) => a + t.weight, 0) || 1;
+  const started = performance.now();
+  const MIN = reduce ? 0 : 1000;
+  const HARD = 4200;
+
+  return new Promise((resolve) => {
+    let shown = 0;
+    let closed = false;
+    const finish = () => {
+      if (closed) return;
+      closed = true;
+      paint(100);
+      el.classList.add('is-done');
+      setTimeout(() => { el.remove(); resolve(); }, 460);
+    };
+    const frame = () => {
+      const elapsed = performance.now() - started;
+      if (elapsed > HARD) return finish();
+      const earned = (tasks.reduce((a, t) => a + (t.ok ? t.weight : 0), 0) / total) * 100;
+      if (earned >= 100 && elapsed >= MIN) return finish();
+      // the number never runs ahead of what is actually ready, and it also paces
+      // itself so a fast local load still reads as a count rather than a flash
+      const pace = MIN ? Math.min(100, (elapsed / MIN) * 100) : 100;
+      const target = Math.min(99, earned, pace);
+      shown += (target - shown) * 0.12;
+      paint(shown);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
+}
+
+const loaderDone = startLoader();
+
 /* ---------- hero + reveals ---------- */
 function motion() {
   const gsap = window.gsap;
   gsap.registerPlugin(window.ScrollTrigger);
-
-  const portrait = new URLSearchParams(location.search).get('portrait');
-  if (portrait === 'color') {
-    doc.dataset.portrait = 'color';
-    const img = document.querySelector('.plate-photo');
-    if (img) img.src = img.src.replace('portrait-duotone.webp', 'portrait-color.webp');
-  }
 
   const paths = [...document.querySelectorAll('.plate-edges--full path')];
 
@@ -341,7 +418,7 @@ function boot() {
     document.querySelectorAll('.plate-edges--full').forEach((p) => (p.style.opacity = 0));
     return;
   }
-  motion();
+  loaderDone.then(motion);
 }
 
 if (document.readyState === 'complete') boot();
