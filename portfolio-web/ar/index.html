@@ -15,6 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%2305090F%22%2F%3E%3Cpath%20d%3D%22M6%2024V8l7%209%207-9v16%22%20fill%3D%22none%22%20stroke%3D%22%23E5262C%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M24%208v16%22%20stroke%3D%22%23E5262C%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="../assets/fonts/Syne-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Rubik-Arabic.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
 <style id="loader-css">
 #loader{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:#05090F;color:#E9F2F7;transition:opacity .45s ease,visibility .45s ease}
@@ -59,6 +60,10 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="الوضع النهاري" title="الوضع النهاري">
         <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
         <svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z"/></svg>
+      </button>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="الصوت مقفول" title="الصوت مقفول">
+        <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z"/><path d="M15.6 9.6l4.2 4.8M19.8 9.6l-4.2 4.8"/></svg>
+        <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z"/><path d="M15.2 9.1a4.2 4.2 0 0 1 0 5.8M17.9 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>
       </button>
       <a class="lang" href="../" hreflang="en" aria-label="اقرأ الموقع بالإنجليزية">English</a>
     </div>
@@ -485,9 +490,9 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
       <span class="sec-id ann">M-07</span>
       <span class="sec-name">هذا الموقع</span>
       <span class="sec-cat ann">ويب · الصفحة التي تقرأها</span>
-      <span class="sec-stack"><span class="tag ann">HTML</span><span class="tag ann">CSS</span><span class="tag ann">three.js</span><span class="tag ann">GSAP</span></span>
+      
     </div>
-    <p class="sec-sum">هذه الصفحة: بناء ثابت بلغتين، مرسوم كبلوبريت، وكل مشروع يشغّل جولة شاشاته داخل كرته.</p>
+    <p class="sec-sum">هذه الصفحة: بلوبريت بلغتين، وكل مشروع يشغّل جولة شاشاته داخل كرته.</p>
   </li>
       </ul>
     </div>
@@ -616,8 +621,8 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 </section>
 </main>
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p class="foot-note">مبني بـ HTML وCSS وJavaScript ثابتة، مع three.js وGSAP. النسختان العربية والإنجليزية من مصدر محتوى واحد.</p>
+  <div class="wrap foot-in foot-in--solo">
+    
     <div class="foot-actions">
       <a class="ann" href="../" hreflang="en">English</a>
       <a class="ann" href="#top">إلى الأعلى ↑</a>

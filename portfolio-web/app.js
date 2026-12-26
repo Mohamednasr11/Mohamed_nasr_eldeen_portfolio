@@ -206,6 +206,7 @@ function modules() {
       btn.setAttribute('aria-expanded', String(open));
       if (open) {
         panel.removeAttribute('inert');
+        tick('open');
         if (hasGsap() && !reduce) {
           window.gsap.fromTo(parts, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.045, delay: 0.15, ease: 'power2.out' });
         } else {
@@ -228,6 +229,7 @@ function walkthroughs() {
     const total = imgs.length;
     let i = 0;
     const show = (n) => {
+      tick('step');
       i = (n + total) % total;
       imgs.forEach((img, k) => img.classList.toggle('is-on', k === i));
       dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
@@ -433,10 +435,10 @@ function appDemos() {
     paint();
     play();
 
-    device.addEventListener('click', () => { next(1); play(); });
+    device.addEventListener('click', () => { next(1); play(); tick('step'); });
     device.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(1); play(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); next(-1); play(); }
+      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(1); play(); tick('step'); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); next(-1); play(); tick('step'); }
     });
     device.addEventListener('pointerenter', () => { hovered = true; stop(); });
     device.addEventListener('pointerleave', () => { hovered = false; play(); });
@@ -448,6 +450,117 @@ function appDemos() {
         entries.forEach((en) => { visible = en.isIntersecting; if (visible) play(); else stop(); });
       }, { threshold: 0.3 }).observe(demo);
     }
+  });
+}
+
+/* ---------- sound ----------
+   Off until the visitor turns it on, and nothing plays on load or on scroll.
+   Every sound is synthesised here, so the page downloads no audio at all. */
+const soundBtn = document.getElementById('soundToggle');
+const arUI = document.documentElement.lang === 'ar';
+const SND = {
+  off: arUI ? '\u0627\u0644\u0635\u0648\u062a \u0645\u0642\u0641\u0648\u0644' : 'Sound off',
+  on: arUI ? '\u0627\u0644\u0635\u0648\u062a \u0645\u0641\u062a\u0648\u062d' : 'Sound on',
+};
+let soundOn = false;
+try { soundOn = localStorage.getItem('sound') === 'on'; } catch (e) {}
+let actx = null;
+let lastTick = 0;
+
+function audioCtx() {
+  if (!soundOn) return null;
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  if (!actx) actx = new C();
+  if (actx.state === 'suspended') actx.resume().catch(() => {});
+  return actx;
+}
+
+function tick(kind) {
+  if (!soundOn) return;
+  const a = audioCtx();
+  if (!a) return;
+  const now = performance.now();
+  if (now - lastTick < 90) return;
+  lastTick = now;
+  const t = a.currentTime + 0.001;
+  const base = kind === 'open' ? 496 : kind === 'theme' ? 392 : 660;
+  const osc = a.createOscillator();
+  const gain = a.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(base, t);
+  osc.frequency.exponentialRampToValueAtTime(base * 0.74, t + 0.075);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.05, t + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+  osc.connect(gain);
+  gain.connect(a.destination);
+  osc.start(t);
+  osc.stop(t + 0.13);
+}
+
+function paintSound() {
+  if (!soundBtn) return;
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  const label = soundOn ? SND.on : SND.off;
+  soundBtn.setAttribute('aria-label', label);
+  soundBtn.setAttribute('title', label);
+}
+paintSound();
+if (soundBtn) {
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch (e) {}
+    paintSound();
+    if (soundOn) { audioCtx(); tick('open'); }
+  });
+}
+
+/* A project card opening is a deliberate click: the card's own media, or one of
+   the links inside it. Nothing else in the page ticks on click. */
+function cardTicks() {
+  document.addEventListener('click', (e) => {
+    const hit = e.target.closest('.pcard-media, .mod-links a');
+    if (hit) tick('open');
+  });
+}
+
+/* ---------- small motion ---------- */
+function magnetic() {
+  if (reduce) return;
+  document.querySelectorAll('.btn').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const r = el.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 12;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * 12;
+      el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+}
+
+function spine() {
+  const maps = [...document.querySelectorAll('.layers-map')];
+  if (!maps.length) return;
+  if (reduce || !hasGsap() || !window.ScrollTrigger) {
+    maps.forEach((m) => m.style.setProperty('--spine', '1'));
+    return;
+  }
+  maps.forEach((m) => {
+    const set = (self) => m.style.setProperty('--spine', self.progress.toFixed(3));
+    window.ScrollTrigger.create({ trigger: m, start: 'top 88%', end: 'bottom 58%', onUpdate: set, onRefresh: set });
+  });
+}
+
+function langFade() {
+  document.querySelectorAll('a.lang').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      doc.classList.add('is-leaving');
+      setTimeout(() => { location.href = a.href; }, 170);
+    });
   });
 }
 
@@ -465,6 +578,10 @@ function boot() {
   reticle();
   appDemos();
   stack3d();
+  magnetic();
+  spine();
+  langFade();
+  cardTicks();
   if (reduce || !hasGsap()) {
     document.querySelectorAll('.part').forEach((p) => (p.style.opacity = 1));
     document.querySelectorAll('.plate-photo').forEach((p) => (p.style.opacity = 1));
@@ -533,5 +650,6 @@ setTheme(doc.dataset.theme === 'light' ? 'light' : 'dark', false);
 if (themeBtn) {
   themeBtn.addEventListener('click', () => {
     setTheme(doc.dataset.theme === 'light' ? 'dark' : 'light', true);
+    tick('theme');
   });
 }
