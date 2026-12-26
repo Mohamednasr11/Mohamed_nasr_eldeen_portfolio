@@ -399,6 +399,58 @@ async function stack3d() {
 }
 
 /* ---------- boot ---------- */
+/* ---------- running-app panels ----------
+   The phone stays put and the screens advance themselves, so a visitor watches the
+   app being used rather than a gallery. Any click or key press takes over. */
+function appDemos() {
+  document.querySelectorAll('[data-app-demo]').forEach((demo) => {
+    const device = demo.querySelector('[data-app-device]');
+    const shots = Array.from(demo.querySelectorAll('.app-shot'));
+    const beats = Array.from(demo.querySelectorAll('.app-beat'));
+    const prog = demo.querySelector('[data-app-prog]');
+    const count = demo.querySelector('[data-app-i]');
+    if (!device || shots.length < 2) return;
+
+    let i = 0;
+    let timer = null;
+    let hovered = false;
+    let visible = true;
+
+    const paint = () => {
+      shots.forEach((s, n) => s.classList.toggle('is-on', n === i));
+      beats.forEach((b, n) => b.classList.toggle('is-on', n === i));
+      if (prog) prog.style.width = ((i + 1) / shots.length) * 100 + '%';
+      if (count) count.textContent = String(i + 1).padStart(2, '0');
+    };
+    const next = (d) => { i = (i + (d || 1) + shots.length) % shots.length; paint(); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const play = () => {
+      stop();
+      if (reduce || hovered || !visible) return;
+      timer = setInterval(() => next(1), 3600);
+    };
+
+    paint();
+    play();
+
+    device.addEventListener('click', () => { next(1); play(); });
+    device.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(1); play(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); next(-1); play(); }
+    });
+    device.addEventListener('pointerenter', () => { hovered = true; stop(); });
+    device.addEventListener('pointerleave', () => { hovered = false; play(); });
+    device.addEventListener('focus', () => { hovered = true; stop(); });
+    device.addEventListener('blur', () => { hovered = false; play(); });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => { visible = en.isIntersecting; if (visible) play(); else stop(); });
+      }, { threshold: 0.3 }).observe(demo);
+    }
+  });
+}
+
 function boot() {
   fitName();
   fitText();
@@ -411,6 +463,7 @@ function boot() {
   typewriter();
   badgeTilt();
   reticle();
+  appDemos();
   stack3d();
   if (reduce || !hasGsap()) {
     document.querySelectorAll('.part').forEach((p) => (p.style.opacity = 1));
