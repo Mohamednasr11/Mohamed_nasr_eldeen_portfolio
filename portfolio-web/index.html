@@ -45,28 +45,19 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <div class="bar-in">
-    <a class="brand" href="#top" aria-label="Mohamed Nasr Eldeen">
-      <span class="brand-mark">MN</span>
-      <span class="brand-txt">
-        <span class="brand-name">Mohamed Nasr Eldeen</span>
-        <span class="brand-role ann">Flutter developer</span>
-      </span>
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a class="nav-link ann" href="#presentation">Layers</a><a class="nav-link ann" href="#modules">Modules</a><a class="nav-link ann" href="#journey">Journey</a><a class="nav-link ann" href="#contact">Contact</a>
-      <a class="nav-link nav-link--demo ann" href="#modules">Screen walkthroughs <svg class="arr " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M19 5h-9M19 5v9"/></svg></a>
+    <nav class="nav nav--pill" aria-label="Sections">
+      <a class="nav-link ann" href="#top">About</a><a class="nav-link ann" href="#journey">Experience</a><a class="nav-link ann" href="#domain">Skills</a><a class="nav-link ann" href="#modules">Projects</a><a class="nav-link ann" href="#writing">Writing</a><a class="nav-link ann" href="#education">Education</a>
     </nav>
-    <div class="bar-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
-        <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-        <svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z"/></svg>
-      </button>
-      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Sound off" title="Sound off">
-        <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z"/><path d="M15.6 9.6l4.2 4.8M19.8 9.6l-4.2 4.8"/></svg>
-        <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z"/><path d="M15.2 9.1a4.2 4.2 0 0 1 0 5.8M17.9 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>
-      </button>
-      <a class="lang" href="ar/" hreflang="ar" aria-label="Read this site in Arabic">العربية</a>
-    </div>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Sound off" title="Sound off">
+      <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z"/><path d="M15.6 9.6l4.2 4.8M19.8 9.6l-4.2 4.8"/></svg>
+      <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z"/><path d="M15.2 9.1a4.2 4.2 0 0 1 0 5.8M17.9 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>
+    </button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+      <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z"/></svg>
+    </button>
+    <a class="lang lang--bar" href="ar/" hreflang="ar" aria-label="Read this site in Arabic">العربية</a>
+    <a class="nav-cta" href="#contact">Get in touch</a>
   </div>
   <div class="bar-line" aria-hidden="true"><span id="barProgress"></span></div>
 </header>
@@ -75,7 +66,7 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
   <div class="wrap hero-in">
     <div class="hero-copy">
       <div class="hero-meta ann">
-        <span>Portfolio / 2026</span><span class="dot"></span><span>Sheet 01 of 06</span><span class="dot"></span><span>Mansoura · Egypt</span>
+        <span>Portfolio / 2026</span><span class="dot"></span><span>Sheet 01 of 08</span><span class="dot"></span><span>Mansoura · Egypt</span>
       </div>
       <h1 class="hero-name" data-split>
         <span class="line"><span>Mohamed</span></span>
@@ -94,7 +85,7 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
     </div>
     <div class="plate-host">
 <figure class="plate" data-plate>
-      <p class="plate-callout ann" data-callout><span class="leader" aria-hidden="true"></span>B.Sc. computer science &amp; information systems — expected Oct 2027</p>
+      <p class="plate-callout ann" data-callout><span class="leader" aria-hidden="true"></span>Bachelor of computers &amp; information — expected Oct 2027</p>
       <div class="plate-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="plate-media">
         <div class="plate-grid" aria-hidden="true"></div>
@@ -134,7 +125,7 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
   </div>
   <div class="wrap">
     <dl class="titlebar">
-      <div class="titlebar-cell"><dt class="ann">Role</dt><dd>Flutter developer</dd></div><div class="titlebar-cell"><dt class="ann">Base</dt><dd>Mansoura, Egypt</dd></div><div class="titlebar-cell"><dt class="ann">Stack</dt><dd>Flutter · Dart · BLoC/Cubit</dd></div><div class="titlebar-cell"><dt class="ann">Study</dt><dd>B.Sc. CS &amp; IS, expected Oct 2027</dd></div>
+      <div class="titlebar-cell"><dt class="ann">Role</dt><dd>Flutter developer</dd></div><div class="titlebar-cell"><dt class="ann">Base</dt><dd>Mansoura, Egypt</dd></div><div class="titlebar-cell"><dt class="ann">Stack</dt><dd>Flutter · Dart · BLoC/Cubit</dd></div><div class="titlebar-cell"><dt class="ann">Study</dt><dd>Computers &amp; information, expected Oct 2027</dd></div>
     </dl>
     <p class="scroll-cue ann">Scroll to read the layers <svg class="arr" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v16M6 14l6 6 6-6"/></svg></p>
   </div>
@@ -538,7 +529,7 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
           <span class="cv-logo ann">MU</span>
           <span class="cv-period ann">Expected Oct 2027</span>
         </div>
-        <h4 class="cv-title">B.Sc. Computer Science &amp; Information Systems</h4>
+        <h4 class="cv-title">Bachelor of Computers and Information</h4>
         <p class="cv-org ann">// Mansoura University</p>
         <p class="cv-note">Software engineering, mobile application development and database architecture.</p>
       </li><li class="cv-card" data-rv>
@@ -594,16 +585,109 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
     </div>
   </div>
 </section>
-<section class="contact" id="contact" aria-labelledby="contact-title">
+<section class="edu" id="education" aria-labelledby="education-title">
   <div class="wrap">
     <header class="sec-head" data-rv>
   <span class="sec-num ann">06</span>
+  <div class="sec-head-main">
+    <p class="ann kicker">Credentials</p>
+    <h2 id="education-title">Education</h2>
+    <p class="sec-sub">The degree in progress, and the certificates earned alongside it.</p>
+  </div>
+  <span class="sec-fig ann">Fig. 08</span>
+</header>
+    <div class="edu-band">
+      <article class="edu-card" data-rv>
+        <p class="edu-meta ann">Mansoura, Egypt</p>
+        <h3 class="edu-degree">Bachelor of Computers and Information</h3>
+        <p class="edu-school">Mansoura University</p>
+        <div class="edu-rule" aria-hidden="true"></div>
+        <p class="edu-note">Software engineering, mobile application development and database architecture.</p>
+        <p class="edu-status">
+          <span class="edu-status-k ann">Status</span>
+          <span class="edu-status-v">In progress — expected October 2027</span>
+        </p>
+      </article>
+      <div class="cert-col">
+        <div class="cert-head" data-rv>
+          <h3>Certificates</h3>
+          <p class="ann">Each one opens full size.</p>
+        </div>
+        <ul class="cert-grid">
+          <li class="cert-card" data-rv>
+            <a class="shot" href="assets/certs/udemy-flutter-store-app.pdf" target="_blank" rel="noopener" aria-label="Flutter Store App GraphQL, Bloc, Freezed &amp; Clean Architecture — View">
+              <img src="assets/certs/udemy-flutter-store-app.webp" alt="Flutter Store App GraphQL, Bloc, Freezed &amp; Clean Architecture" width="900" height="669" loading="lazy" decoding="async">
+              <span class="shot-view ann"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.6 12S6.4 5.6 12 5.6 21.4 12 21.4 12 17.6 18.4 12 18.4 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>View</span>
+            </a>
+            <h4 class="cert-title">Flutter Store App GraphQL, Bloc, Freezed &amp; Clean Architecture</h4>
+            <p class="cert-meta ann">Udemy · 2026</p>
+          </li><li class="cert-card" data-rv>
+            <a class="shot" href="assets/certs/udemy-clean-architecture.pdf" target="_blank" rel="noopener" aria-label="Flutter Clean Architecture (In Arabic) — View">
+              <img src="assets/certs/udemy-clean-architecture.webp" alt="Flutter Clean Architecture (In Arabic)" width="900" height="669" loading="lazy" decoding="async">
+              <span class="shot-view ann"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.6 12S6.4 5.6 12 5.6 21.4 12 21.4 12 17.6 18.4 12 18.4 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>View</span>
+            </a>
+            <h4 class="cert-title">Flutter Clean Architecture (In Arabic)</h4>
+            <p class="cert-meta ann">Udemy · 2025</p>
+          </li><li class="cert-card" data-rv>
+            <a class="shot" href="assets/certs/udemy-flutter-dart.pdf" target="_blank" rel="noopener" aria-label="The Complete Flutter &amp; Dart: Basics to Advanced [Arabic] — View">
+              <img src="assets/certs/udemy-flutter-dart.webp" alt="The Complete Flutter &amp; Dart: Basics to Advanced [Arabic]" width="900" height="669" loading="lazy" decoding="async">
+              <span class="shot-view ann"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.6 12S6.4 5.6 12 5.6 21.4 12 21.4 12 17.6 18.4 12 18.4 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>View</span>
+            </a>
+            <h4 class="cert-title">The Complete Flutter &amp; Dart: Basics to Advanced [Arabic]</h4>
+            <p class="cert-meta ann">Udemy · 2026</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="writing" id="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <header class="sec-head" data-rv>
+  <span class="sec-num ann">07</span>
+  <div class="sec-head-main">
+    <p class="ann kicker">Published</p>
+    <h2 id="writing-title">Writing</h2>
+    <p class="sec-sub">Posts I published on LinkedIn, newest first.</p>
+  </div>
+  <span class="sec-fig ann">Fig. 09</span>
+</header>
+    <ul class="post-grid">
+      <li class="post-card" dir="ltr" data-rv>
+        <a class="post-link" href="https://www.linkedin.com/posts/mohamed-nasr-eldeen-3057b8240_codealpha-flutterdev-dart-activity-7441590663831363584-AXx1" target="_blank" rel="noopener">
+          <span class="post-date ann">2026-03-22</span>
+          <h3 class="post-title" lang="en">Elevating the learning experience: Flashcard Sanctuary is live</h3>
+          <p class="post-ex" lang="en">Ever wondered how a simple study tool can become a powerful, interactive journey?</p>
+          <span class="post-open ann">Read the post <svg class="arr " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M19 5h-9M19 5v9"/></svg></span>
+        </a>
+      </li><li class="post-card" dir="rtl" data-rv>
+        <a class="post-link" href="https://ae.linkedin.com/posts/mohamed-nasr-eldeen-3057b8240_flutter-dart-flutterdev-activity-7365003268663427072-v77i" target="_blank" rel="noopener">
+          <span class="post-date ann">2025-08-23</span>
+          <h3 class="post-title" lang="ar">GPS ولا سواق تاكسي؟.. إزاي تختار الـ Routing صح في Flutter!</h3>
+          <p class="post-ex" lang="ar">لو بتشتغل Flutter، أكيد وقفت قدام موضوع الـ Routing وسألت نفسك: أستخدم الطريقة العادية بـ onGenerateRoute ولا أروح لمكتبة زي GoRouter؟</p>
+          <span class="post-open ann">Read the post <svg class="arr " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M19 5h-9M19 5v9"/></svg></span>
+        </a>
+      </li><li class="post-card" dir="rtl" data-rv>
+        <a class="post-link" href="https://ae.linkedin.com/posts/mohamed-nasr-eldeen-3057b8240_flutter-flutterdev-mobiledevelopment-activity-7351979651130347521-DP2G" target="_blank" rel="noopener">
+          <span class="post-date ann">2025-07-18</span>
+          <h3 class="post-title" lang="ar">StatelessWidget vs StatefulWidget</h3>
+          <p class="post-ex" lang="ar">عمرك حسيت إنك متلخبط شوية بين StatelessWidget و StatefulWidget وامتى تستخدم كل واحد فيهم؟</p>
+          <span class="post-open ann">Read the post <svg class="arr " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M19 5h-9M19 5v9"/></svg></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="sec-head" data-rv>
+  <span class="sec-num ann">08</span>
   <div class="sec-head-main">
     <p class="ann kicker">Title block</p>
     <h2 id="contact-title">Hiring, or building?</h2>
     <p class="sec-sub">If you need a Flutter app that holds up when it grows, or a developer who can explain every layer of it, this is the shortest path.</p>
   </div>
-  <span class="sec-fig ann">Fig. 08</span>
+  <span class="sec-fig ann">Fig. 10</span>
 </header>
     <div class="contact-main">
       <a class="mail" href="mailto:mohamed.nasr.flutter@gmail.com" data-rv>

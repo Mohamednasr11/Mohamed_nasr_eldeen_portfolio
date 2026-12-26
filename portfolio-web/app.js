@@ -140,7 +140,7 @@ function motion() {
   setBar();
 
   // active nav
-  const links = [...document.querySelectorAll('.nav-link')].filter((a) => a.hash && !a.classList.contains('nav-link--demo'));
+  const links = [...document.querySelectorAll('.nav--pill .nav-link')].filter((a) => a.hash);
   const map = new Map(links.map((a) => [a.hash.slice(1), a]));
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -151,14 +151,19 @@ function motion() {
       if (hit) hit.classList.add('is-active');
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['presentation', 'domain', 'data', 'modules', 'journey', 'contact'].forEach((id) => {
+  ['presentation', 'domain', 'data', 'modules', 'journey', 'education', 'writing', 'contact'].forEach((id) => {
     const s = document.getElementById(id);
     if (s) obs.observe(s);
   });
   // nothing is "current" while the hero owns the viewport
+  const aboutLink = map.get('top');
   addEventListener('scroll', () => {
-    if (scrollY < innerHeight * 0.55) links.forEach((l) => l.classList.remove('is-active'));
+    if (scrollY < innerHeight * 0.55) {
+      links.forEach((l) => l.classList.remove('is-active'));
+      if (aboutLink) aboutLink.classList.add('is-active');
+    }
   }, { passive: true });
+  if (aboutLink) aboutLink.classList.add('is-active');
 }
 
 /* ---------- fit the hero name to its column ---------- */
