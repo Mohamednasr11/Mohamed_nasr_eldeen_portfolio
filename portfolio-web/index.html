@@ -33,6 +33,7 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 </style>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'js' : 'js motion';</script>
+<script>(function(){function r(){document.querySelectorAll('[data-rv]').forEach(function(e){e.style.opacity='1';e.style.transform='none';});}setTimeout(function(){if(!document.documentElement.hasAttribute('data-revealed'))r();},4000);})();</script>
 </head>
 <div id="loader" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
   <div class="loader-in">

@@ -1,3 +1,29 @@
+// Self-heal: an old Flutter service worker can keep serving the previous app from
+// cache, and a missing motion library can leave every revealed section invisible.
+// Both are cleared here before anything else runs.
+(function heal() {
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (regs) { regs.forEach(function (r) { r.unregister(); }); })
+        .catch(function () {});
+    }
+    if (window.caches && typeof caches.keys === 'function') {
+      caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    }
+  } catch (e) {}
+  window.revealAll = function () {
+    document.querySelectorAll('[data-rv]').forEach(function (el) {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+    document.documentElement.setAttribute('data-revealed', '1');
+  };
+  setTimeout(function () {
+    if (!document.documentElement.hasAttribute('data-revealed')) window.revealAll();
+  }, 2600);
+})();
+
 // Motion, modules and the 3D layer stack.
 const doc = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -548,6 +574,7 @@ function craftDeck() {
 }
 
 function boot() {
+  if (hasGsap()) document.documentElement.setAttribute('data-revealed', '1');
   fitName();
   fitText();
   const refit = () => { fitName(); fitText(); requestAnimationFrame(fitText); };
@@ -566,6 +593,7 @@ function boot() {
   langFade();
   cardTicks();
   if (reduce || !hasGsap()) {
+    if (window.revealAll) window.revealAll();
     document.querySelectorAll('.part').forEach((p) => (p.style.opacity = 1));
     document.querySelectorAll('.plate-photo').forEach((p) => (p.style.opacity = 1));
     document.querySelectorAll('.plate-edges--full').forEach((p) => (p.style.opacity = 0));
