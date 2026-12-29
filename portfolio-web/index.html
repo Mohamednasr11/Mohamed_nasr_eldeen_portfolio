@@ -46,7 +46,7 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 <header class="bar" id="bar">
   <div class="bar-in">
     <nav class="nav nav--pill" aria-label="Sections">
-      <a class="nav-link ann" href="#top">About</a><a class="nav-link ann" href="#journey">Experience</a><a class="nav-link ann" href="#domain">Skills</a><a class="nav-link ann" href="#modules">Projects</a><a class="nav-link ann" href="#writing">Writing</a><a class="nav-link ann" href="#education">Education</a>
+      <a class="nav-link ann" href="#top">About</a><a class="nav-link ann" href="#journey">Experience</a><a class="nav-link ann" href="#craft">Skills</a><a class="nav-link ann" href="#modules">Projects</a><a class="nav-link ann" href="#writing">Writing</a><a class="nav-link ann" href="#education">Education</a>
     </nav>
     <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Sound off" title="Sound off">
       <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z"/><path d="M15.6 9.6l4.2 4.8M19.8 9.6l-4.2 4.8"/></svg>
@@ -66,7 +66,7 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
   <div class="wrap hero-in">
     <div class="hero-copy">
       <div class="hero-meta ann">
-        <span>Portfolio / 2026</span><span class="dot"></span><span>Sheet 01 of 08</span><span class="dot"></span><span>Mansoura · Egypt</span>
+        <span>Portfolio / 2026</span><span class="dot"></span><span>Sheet 01 of 06</span><span class="dot"></span><span>Mansoura · Egypt</span>
       </div>
       <h1 class="hero-name" data-split>
         <span class="line"><span>Mohamed</span></span>
@@ -130,135 +130,101 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
     <p class="scroll-cue ann">Scroll to read the layers <svg class="arr" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v16M6 14l6 6 6-6"/></svg></p>
   </div>
 </section>
-<section class="layer" id="presentation" aria-labelledby="presentation-title">
+<section class="craft" id="craft" aria-labelledby="craft-title">
   <div class="wrap">
-    <header class="sec-head" data-rv>
-  <span class="sec-num ann">01</span>
-  <div class="sec-head-main">
-    <p class="ann kicker">Layer 01 / 03</p>
-    <h2 id="presentation-title">Presentation</h2>
-    <p class="sec-sub">The layer a company sees first.</p>
-  </div>
-  <span class="sec-fig ann">Fig. 02</span>
-</header>
-    <div class="split">
-      <div class="prose">
-        <p data-rv>Everything visible is written once in Flutter and shipped to Android, iOS and web. Responsive layouts that hold at 360px and at 1440px, custom painters where the detail matters, and Arabic RTL that is designed rather than mirrored at the end.</p><p data-rv>The proof is on my current site: six case studies that run as live Flutter widgets inside a device frame — real state, real navigation, scripted so a reviewer can walk the app without installing anything.</p>
-        <ul class="facts">
-          <li data-rv><span class="fact-t">One codebase, three targets</span><span class="fact-d">Android, iOS and web from the same widget tree.</span></li><li data-rv><span class="fact-t">Arabic as a first-class layout</span><span class="fact-d">RTL direction and Arabic type built into the design, not bolted on.</span></li><li data-rv><span class="fact-t">Motion that explains state</span><span class="fact-d">Custom animations and painters only where they show what changed.</span></li>
-        </ul>
-      </div>
-      <div class="demo" data-rv>
-        <p class="ann demo-kicker">Screen walkthrough — BuildGuard</p>
-        <div class="demo-stage">
-          <div class="device" aria-hidden="true">
-            <div class="device-screen"><img src="assets/img/screens/buildguard-5-reports.webp" alt="" width="375" height="812" loading="lazy"></div>
+    <div class="craft-head" data-rv>
+      <p class="ann craft-kicker"><span class="craft-dot" aria-hidden="true"></span>Craft — live demo</p>
+      <h2 class="craft-title" id="craft-title">Take the phone for a spin</h2>
+      <p class="craft-sub">Swipe the cards, switch the filter. The same gestures and the same motion as the apps below, running right here — not a video.</p>
+    </div>
+    <div class="craft-body">
+      <div class="craft-demo" data-rv>
+        <div class="cp" id="craftPhone" role="group" aria-label="Take the phone for a spin" tabindex="0">
+          <span class="cp-speaker" aria-hidden="true"></span>
+          <div class="cp-bar">
+            <span class="cp-app">Projects</span>
+            <span class="cp-live"><span class="cp-live-dot" aria-hidden="true"></span>Live demo</span>
           </div>
-          <div class="demo-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="cp-filters" role="tablist" aria-label="Filter the deck">
+            <button class="cp-chip is-on" type="button" role="tab" aria-selected="true" data-filter="all">All</button><button class="cp-chip" type="button" role="tab" aria-selected="false" data-filter="ai">AI</button><button class="cp-chip" type="button" role="tab" aria-selected="false" data-filter="flutter">Flutter</button>
+          </div>
+          <div class="cp-deck" data-deck>
+            <article class="cr-card" data-tag="ai" data-i="0" style="--i:0">
+              <span class="cr-glow" aria-hidden="true"></span>
+              <span class="cr-tag ann">AI · Flutter</span>
+              <h3 class="cr-title">Bassera AI</h3>
+              <p class="cr-line">A camera frame in, a risk verdict out — on the device.</p>
+              <span class="cr-foot ann">Flutter · BLoC · FastAPI</span>
+            </article><article class="cr-card" data-tag="flutter" data-i="1" style="--i:1">
+              <span class="cr-glow" aria-hidden="true"></span>
+              <span class="cr-tag ann">Flutter</span>
+              <h3 class="cr-title">YallaGo</h3>
+              <p class="cr-line">Routing that beats a taxi driver at his own game.</p>
+              <span class="cr-foot ann">Flutter · A* · Hive</span>
+            </article><article class="cr-card" data-tag="flutter" data-i="2" style="--i:2">
+              <span class="cr-glow" aria-hidden="true"></span>
+              <span class="cr-tag ann">Flutter</span>
+              <h3 class="cr-title">BuildGuard</h3>
+              <p class="cr-line">A hazard reported, triaged and booked in one flow.</p>
+              <span class="cr-foot ann">Flutter · Firebase · Maps</span>
+            </article>
+            <p class="cp-empty ann" data-empty>Deck finished. Change the filter or swipe the other way.</p>
+          </div>
+          <div class="cp-foot">
+            <span class="cp-dots" data-dots aria-hidden="true"></span>
+            <span class="cp-swipe ann" data-hint>Swipe</span>
+          </div>
         </div>
-        <h3 class="demo-title">Every screen, taken from the app itself.</h3>
-        <p class="demo-body">Captures from the running app, walked screen by screen inside each module: what the screen does, the state it holds, and the service behind it. No video, no stand-in images.</p>
-        <a class="btn btn--solid btn--sm" href="#modules">Walk the screens <svg class="arr " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M19 5h-9M19 5v9"/></svg></a>
-        <p class="ann demo-cap">BuildGuard · reports library</p>
+        <p class="craft-hint ann">Drag with a finger or the mouse. Arrow keys work too.</p>
       </div>
-    </div>
-  </div>
-</section>
-<section class="layer layer--domain" id="domain" aria-labelledby="domain-title">
-  <div class="wrap">
-    <header class="sec-head" data-rv>
-  <span class="sec-num ann">02</span>
-  <div class="sec-head-main">
-    <p class="ann kicker">Layer 02 / 03</p>
-    <h2 id="domain-title">Domain</h2>
-    <p class="sec-sub">The rules that keep an app from rotting.</p>
-  </div>
-  <span class="sec-fig ann">Fig. 03</span>
-</header>
-    <div class="split split--wide-left">
-      <div class="prose">
-        <p data-rv>Business rules sit in one place and the interface is not allowed to reach past them. Clean Architecture in three layers, with the dependency rule pointing inward; BLoC and Cubit for state; get_it for wiring; bloc_test and mocktail for proof.</p><p data-rv>Every module below is organised the same way, which is why a new feature lands in one layer instead of five files.</p>
-      </div>
-      <div class="stack3d" data-rv>
-        <div class="stack3d-canvas" id="stack3d" aria-hidden="true"></div>
-        <ul class="legend">
-          <li><span class="legend-key k0"></span><span class="legend-t">Presentation</span><span class="legend-d ann">Widgets, screens, view state</span></li><li><span class="legend-key k1"></span><span class="legend-t">Domain</span><span class="legend-d ann">Entities, use cases, rules</span></li><li><span class="legend-key k2"></span><span class="legend-t">Data</span><span class="legend-d ann">Repositories, sources, models</span></li>
+      <div class="craft-side">
+        <ul class="craft-points">
+          <li class="craft-point" data-rv>
+            <span class="cpt-n ann">01</span>
+            <span class="cpt-copy"><b>Swipe</b><i>The card follows your finger, then settles on the curve a Flutter Dismissible uses.</i></span>
+          </li><li class="craft-point" data-rv>
+            <span class="cpt-n ann">02</span>
+            <span class="cpt-copy"><b>Filter</b><i>Chips re-lay the deck in place — no reload, no jump.</i></span>
+          </li><li class="craft-point" data-rv>
+            <span class="cpt-n ann">03</span>
+            <span class="cpt-copy"><b>No images</b><i>Every pixel in that phone is type, layout and motion.</i></span>
+          </li>
         </ul>
-        <p class="ann stack3d-note">Drag to rotate</p>
+        <a class="btn btn--solid craft-go" href="#modules">See the projects <svg class="arr " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M19 5h-9M19 5v9"/></svg></a>
+        <p class="ann craft-note">A live demo built from the same parts as the projects below.</p>
       </div>
     </div>
-    <div class="table-wrap" data-rv>
-      <table class="spec">
-        <thead><tr><th class="ann" scope="col">Skill group</th><th class="ann" scope="col">Members</th><th class="ann" scope="col">Evidenced in</th></tr></thead>
-        <tbody>
-          <tr>
-            <th scope="row">Core &amp; framework</th>
-            <td class="spec-members"><span class="tag ann">Dart</span><span class="tag ann">Flutter</span><span class="tag ann">Flutter web</span><span class="tag ann">Responsive UI</span><span class="tag ann">Custom animations</span></td>
-            <td class="spec-ev ann">Every module on this page</td>
-          </tr><tr>
-            <th scope="row">State &amp; architecture</th>
-            <td class="spec-members"><span class="tag ann">BLoC</span><span class="tag ann">Cubit</span><span class="tag ann">HydratedCubit</span><span class="tag ann">Clean Architecture</span><span class="tag ann">MVVM</span><span class="tag ann">get_it</span></td>
-            <td class="spec-ev ann">Bassera AI, YallaGo, Fitness Tracker</td>
-          </tr><tr>
-            <th scope="row">Navigation &amp; UI</th>
-            <td class="spec-members"><span class="tag ann">GoRouter</span><span class="tag ann">Named routes</span><span class="tag ann">fl_chart</span><span class="tag ann">Custom painters</span><span class="tag ann">RTL / Arabic typography</span></td>
-            <td class="spec-ev ann">YallaGo, Meals App, Fitness Tracker, Portfolio</td>
-          </tr><tr>
-            <th scope="row">Testing &amp; delivery</th>
-            <td class="spec-members"><span class="tag ann">flutter_test</span><span class="tag ann">bloc_test</span><span class="tag ann">mocktail</span><span class="tag ann">Git &amp; GitHub</span><span class="tag ann">Vercel</span></td>
-            <td class="spec-ev ann">Bassera AI, YallaGo, Fitness Tracker, Portfolio</td>
-          </tr><tr>
-            <th scope="row">Computer science &amp; AI</th>
-            <td class="spec-members"><span class="tag ann">ML pipelines</span><span class="tag ann">A* search</span><span class="tag ann">Greedy best-first</span><span class="tag ann">Heuristics</span></td>
-            <td class="spec-ev ann">Bassera AI, Smart Route Finder</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-<section class="layer" id="data" aria-labelledby="data-title">
-  <div class="wrap">
-    <header class="sec-head" data-rv>
-  <span class="sec-num ann">03</span>
-  <div class="sec-head-main">
-    <p class="ann kicker">Layer 03 / 03</p>
-    <h2 id="data-title">Data</h2>
-    <p class="sec-sub">Where the state actually lives.</p>
-  </div>
-  <span class="sec-fig ann">Fig. 04</span>
-</header>
-    <div class="split split--wide-right">
-      <div class="prose">
-        <p data-rv>Remote data goes through a repository, never straight into a widget. Firebase for identity, documents and push; REST and GraphQL behind Dio; a FastAPI service for the machine-learning side of Bassera.</p><p data-rv>Local data is treated as a real layer too — Hive, SQLite and Drift — so an offline-first flow is a design decision, not a bug report.</p>
+    <details class="craft-stack">
+      <summary><span class="ann">The stack, in detail</span><span class="cs-chev" aria-hidden="true"></span></summary>
+      <div class="table-wrap">
+        <table class="spec">
+          <thead><tr><th class="ann" scope="col">Skill group</th><th class="ann" scope="col">Members</th><th class="ann" scope="col">Evidenced in</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Core &amp; framework</th>
+              <td class="spec-members"><span class="tag ann">Dart</span><span class="tag ann">Flutter</span><span class="tag ann">Flutter web</span><span class="tag ann">Responsive UI</span><span class="tag ann">Custom animations</span></td>
+              <td class="spec-ev ann">Every module on this page</td>
+            </tr><tr>
+              <th scope="row">State &amp; architecture</th>
+              <td class="spec-members"><span class="tag ann">BLoC</span><span class="tag ann">Cubit</span><span class="tag ann">HydratedCubit</span><span class="tag ann">Clean Architecture</span><span class="tag ann">MVVM</span><span class="tag ann">get_it</span></td>
+              <td class="spec-ev ann">Bassera AI, YallaGo, Fitness Tracker</td>
+            </tr><tr>
+              <th scope="row">Navigation &amp; UI</th>
+              <td class="spec-members"><span class="tag ann">GoRouter</span><span class="tag ann">Named routes</span><span class="tag ann">fl_chart</span><span class="tag ann">Custom painters</span><span class="tag ann">RTL / Arabic typography</span></td>
+              <td class="spec-ev ann">YallaGo, Meals App, Fitness Tracker, Portfolio</td>
+            </tr><tr>
+              <th scope="row">Testing &amp; delivery</th>
+              <td class="spec-members"><span class="tag ann">flutter_test</span><span class="tag ann">bloc_test</span><span class="tag ann">mocktail</span><span class="tag ann">Git &amp; GitHub</span><span class="tag ann">Vercel</span></td>
+              <td class="spec-ev ann">Bassera AI, YallaGo, Fitness Tracker, Portfolio</td>
+            </tr><tr>
+              <th scope="row">Computer science &amp; AI</th>
+              <td class="spec-members"><span class="tag ann">ML pipelines</span><span class="tag ann">A* search</span><span class="tag ann">Greedy best-first</span><span class="tag ann">Heuristics</span></td>
+              <td class="spec-ev ann">Bassera AI, Smart Route Finder</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="flow-wrap" data-rv><svg class="flow" viewBox="0 0 380 468" role="img" aria-label="Fig. 05 — request path">
-  <defs>
-    <marker id="ah" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 8 4 0 8z" fill="currentColor"/>
-    </marker>
-  </defs>
-  <g class="fl-box k0"><rect x="70" y="6" width="240" height="58" rx="2"/><text class="fl-t" x="190" y="39" text-anchor="middle">Widgets</text></g>
-  <path class="fl-line" d="M190 64V100" marker-end="url(#ah)"/>
-  <g class="fl-box k1"><rect x="70" y="100" width="240" height="58" rx="2"/><text class="fl-t" x="190" y="133" text-anchor="middle">Cubit</text></g>
-  <path class="fl-line" d="M190 158V194" marker-end="url(#ah)"/>
-  <g class="fl-box k1"><rect x="70" y="194" width="240" height="58" rx="2"/><text class="fl-t" x="190" y="227" text-anchor="middle">Repository</text></g>
-  <path class="fl-line" d="M190 252v22M106 274h168M106 274v22M274 274v22" marker-end="url(#ah)"/>
-  <g class="fl-box k2"><rect x="20" y="298" width="172" height="132" rx="2"/><text class="fl-t" x="106" y="322" text-anchor="middle">Remote</text></g>
-  <g class="fl-box k2"><rect x="196" y="298" width="172" height="132" rx="2"/><text class="fl-t" x="282" y="322" text-anchor="middle">Local</text></g>
-  <text class="fl-i" x="32" y="350" text-anchor="start">Firebase Auth</text><text class="fl-i" x="32" y="365" text-anchor="start">Firestore</text><text class="fl-i" x="32" y="380" text-anchor="start">FCM</text><text class="fl-i" x="32" y="395" text-anchor="start">REST / Dio</text><text class="fl-i" x="32" y="410" text-anchor="start">GraphQL</text>
-  <text class="fl-i" x="208" y="350" text-anchor="start">Hive</text><text class="fl-i" x="208" y="365" text-anchor="start">SQLite / sqflite</text><text class="fl-i" x="208" y="380" text-anchor="start">Drift</text><text class="fl-i" x="208" y="395" text-anchor="start">Shared preferences</text>
-  <text class="fl-cap" x="190" y="456" text-anchor="middle">Fig. 05 — request path</text>
-</svg></div>
-    </div>
-    <div class="table-wrap" data-rv>
-      <table class="spec spec--two">
-        <thead><tr><th class="ann" scope="col">Integration</th><th class="ann" scope="col">Used in</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" class="spec-mono">Firebase Auth · Firestore · FCM</th><td class="spec-ev ann">Bassera AI, YallaGo, BuildGuard</td></tr><tr><th scope="row" class="spec-mono">REST · Dio</th><td class="spec-ev ann">YallaGo, BuildGuard</td></tr><tr><th scope="row" class="spec-mono">GraphQL</th><td class="spec-ev ann">YallaGo</td></tr><tr><th scope="row" class="spec-mono">Hive</th><td class="spec-ev ann">YallaGo</td></tr><tr><th scope="row" class="spec-mono">SQLite · sqflite</th><td class="spec-ev ann">Fitness Tracker, Meals App</td></tr><tr><th scope="row" class="spec-mono">FastAPI · Scikit-Learn</th><td class="spec-ev ann">Bassera AI</td></tr><tr><th scope="row" class="spec-mono">ReportLab (Arabic PDF)</th><td class="spec-ev ann">Bassera AI</td></tr>
-        </tbody>
-      </table>
-    </div>
+    </details>
   </div>
 </section>
 <section class="stats" aria-label="At a glance">
@@ -271,13 +237,13 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 <section class="modules" id="modules" aria-labelledby="modules-title">
   <div class="wrap">
     <header class="sec-head" data-rv>
-  <span class="sec-num ann">04</span>
+  <span class="sec-num ann">02</span>
   <div class="sec-head-main">
     <p class="ann kicker">Assembly</p>
     <h2 id="modules-title">Modules</h2>
     <p class="sec-sub">Six builds, opened up.</p>
   </div>
-  <span class="sec-fig ann">Fig. 06</span>
+  <span class="sec-fig ann">Fig. 03</span>
 </header>
     <p class="modules-intro" data-rv>Each module unfolds into the parts it is made of: the problem, the decision, the architecture, the state, the backend, the features. No screenshots of templates — the ones with images are running apps.</p>
     <ol class="module-list module-list--featured">
@@ -509,13 +475,13 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 <section class="journey" id="journey" aria-labelledby="journey-title">
   <div class="wrap">
     <header class="sec-head" data-rv>
-  <span class="sec-num ann">05</span>
+  <span class="sec-num ann">03</span>
   <div class="sec-head-main">
     <p class="ann kicker">Revision history</p>
     <h2 id="journey-title">Journey</h2>
     <p class="sec-sub">Where the practice comes from.</p>
   </div>
-  <span class="sec-fig ann">Fig. 07</span>
+  <span class="sec-fig ann">Fig. 04</span>
 </header>
     <div class="cv-grid">
       <div class="cv-col">
@@ -588,13 +554,13 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 <section class="edu" id="education" aria-labelledby="education-title">
   <div class="wrap">
     <header class="sec-head" data-rv>
-  <span class="sec-num ann">06</span>
+  <span class="sec-num ann">04</span>
   <div class="sec-head-main">
     <p class="ann kicker">Credentials</p>
     <h2 id="education-title">Education</h2>
     <p class="sec-sub">The degree in progress, and the certificates earned alongside it.</p>
   </div>
-  <span class="sec-fig ann">Fig. 08</span>
+  <span class="sec-fig ann">Fig. 05</span>
 </header>
     <div class="edu-band">
       <article class="edu-card" data-rv>
@@ -663,13 +629,13 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 <section class="writing" id="writing" aria-labelledby="writing-title">
   <div class="wrap">
     <header class="sec-head" data-rv>
-  <span class="sec-num ann">07</span>
+  <span class="sec-num ann">05</span>
   <div class="sec-head-main">
     <p class="ann kicker">Published</p>
     <h2 id="writing-title">Writing</h2>
     <p class="sec-sub">Posts I published on LinkedIn, newest first.</p>
   </div>
-  <span class="sec-fig ann">Fig. 09</span>
+  <span class="sec-fig ann">Fig. 06</span>
 </header>
     <ul class="post-grid">
       <li class="post-card" dir="ltr" data-rv>
@@ -700,13 +666,13 @@ html[data-theme="light"] .loader-cap{color:#6B5A5C}
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <header class="sec-head" data-rv>
-  <span class="sec-num ann">08</span>
+  <span class="sec-num ann">06</span>
   <div class="sec-head-main">
     <p class="ann kicker">Title block</p>
     <h2 id="contact-title">Hiring, or building?</h2>
     <p class="sec-sub">If you need a Flutter app that holds up when it grows, or a developer who can explain every layer of it, this is the shortest path.</p>
   </div>
-  <span class="sec-fig ann">Fig. 10</span>
+  <span class="sec-fig ann">Fig. 07</span>
 </header>
     <div class="contact-main">
       <a class="mail" href="mailto:mohamed.nasr.flutter@gmail.com" data-rv>

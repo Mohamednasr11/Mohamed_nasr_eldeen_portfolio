@@ -147,11 +147,11 @@ function motion() {
       if (!e.isIntersecting) return;
       links.forEach((l) => l.classList.remove('is-active'));
       const id = e.target.id;
-      const hit = map.get(id) || (id === 'presentation' ? map.get('presentation') : null);
+      const hit = map.get(id);
       if (hit) hit.classList.add('is-active');
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['presentation', 'domain', 'data', 'modules', 'journey', 'education', 'writing', 'contact'].forEach((id) => {
+  ['craft', 'modules', 'journey', 'education', 'writing', 'contact'].forEach((id) => {
     const s = document.getElementById(id);
     if (s) obs.observe(s);
   });
@@ -268,141 +268,6 @@ function reticle() {
     el.addEventListener('mouseenter', () => r.classList.add('is-hot'));
     el.addEventListener('mouseleave', () => r.classList.remove('is-hot'));
   });
-}
-
-/* ---------- 3D layer stack ---------- */
-async function stack3d() {
-  const host = document.getElementById('stack3d');
-  if (!host) return;
-  let THREE;
-  try { THREE = await import('./vendor/three.module.min.js'); } catch { return; }
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power', preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
-  host.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 1.7, 8.9);
-  camera.lookAt(0, 0, 0);
-
-  const group = new THREE.Group();
-  group.rotation.set(-0.42, -0.62, 0);
-  scene.add(group);
-
-  const cssVar = (n, fb) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || fb;
-  const stackMats = [];
-  const paintStack = () => {
-    const cols = [cssVar('--stack-1', '#E5262C'), cssVar('--stack-2', '#B01D22'), cssVar('--stack-3', '#7C161B')];
-    stackMats.forEach((m) => { if (m.userData.slab != null) m.color.set(cols[m.userData.slab]); });
-    if (stackMats[3]) stackMats[3].color.set(cols[0]);
-  };
-  const slabs = [
-    { y: 1.05, w: 4.3, d: 2.55, c: '#E5262C', o: 0.95 },
-    { y: 0, w: 3.85, d: 2.25, c: '#B01D22', o: 0.72 },
-    { y: -1.05, w: 3.4, d: 1.95, c: '#7C161B', o: 0.6 },
-  ];
-  const cornerPts = [];
-  slabs.forEach((s, i) => {
-    const geo = new THREE.BoxGeometry(s.w, 0.045, s.d);
-    const edgeMat = new THREE.LineBasicMaterial({ color: s.c, transparent: true, opacity: s.o });
-    edgeMat.userData.slab = i;
-    stackMats.push(edgeMat);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
-    edges.position.y = s.y;
-    group.add(edges);
-    // inner grid lines on the top face
-    const grid = new THREE.Group();
-    const mat = new THREE.LineBasicMaterial({ color: s.c, transparent: true, opacity: 0.16 });
-    mat.userData.slab = i;
-    stackMats.push(mat);
-    for (let k = 1; k < 4; k++) {
-      const g = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(-s.w / 2, 0, -s.d / 2 + (s.d * k) / 4),
-        new THREE.Vector3(s.w / 2, 0, -s.d / 2 + (s.d * k) / 4),
-      ]);
-      grid.add(new THREE.Line(g, mat));
-    }
-    for (let k = 1; k < 4; k++) {
-      const g = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(-s.w / 2 + (s.w * k) / 4, 0, -s.d / 2),
-        new THREE.Vector3(-s.w / 2 + (s.w * k) / 4, 0, s.d / 2),
-      ]);
-      grid.add(new THREE.Line(g, mat));
-    }
-    grid.position.y = s.y + 0.03;
-    group.add(grid);
-    cornerPts.push(s);
-  });
-
-  // connectors between slab corners
-  const connMat = new THREE.LineBasicMaterial({ color: '#E5262C', transparent: true, opacity: 0.22 });
-  stackMats.push(connMat);
-  for (let i = 0; i < slabs.length - 1; i++) {
-    const a = slabs[i], b = slabs[i + 1];
-    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => {
-      const g = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3((sx * a.w) / 2, a.y, (sz * a.d) / 2),
-        new THREE.Vector3((sx * b.w) / 2, b.y, (sz * b.d) / 2),
-      ]);
-      group.add(new THREE.Line(g, connMat));
-    });
-  }
-
-  window.__paintStack = paintStack;
-  const resize = () => {
-    const w = host.clientWidth || 1, h = host.clientHeight || 1;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  };
-  resize();
-  addEventListener('resize', resize);
-
-  let drag = false, px = 0, py = 0, targetY = group.rotation.y, targetX = group.rotation.x, idle = 0;
-  if (!reduce) {
-    host.addEventListener('pointerdown', (e) => { drag = true; px = e.clientX; py = e.clientY; host.setPointerCapture(e.pointerId); });
-    host.addEventListener('pointerup', (e) => { drag = false; idle = 0; try { host.releasePointerCapture(e.pointerId); } catch {} });
-    host.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      targetY += (e.clientX - px) * 0.008;
-      targetX = Math.max(-1.1, Math.min(0.25, targetX + (e.clientY - py) * 0.006));
-      px = e.clientX; py = e.clientY;
-    });
-  }
-
-  let visible = false;
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { rootMargin: '120px' }).observe(host);
-
-  const render = () => {
-    if (!reduce) {
-      if (!drag) { idle += 1; targetY += idle > 90 ? 0.0022 : 0; }
-      group.rotation.y += (targetY - group.rotation.y) * 0.08;
-      group.rotation.x += (targetX - group.rotation.x) * 0.08;
-    }
-    renderer.render(scene, camera);
-  };
-
-  // a static copy of the last frame, so a screenshot or a paused tab still shows the stack
-  window.__freeze3d = () => {
-    try {
-      render();
-      const img = new Image();
-      img.src = renderer.domElement.toDataURL('image/png');
-      img.alt = '';
-      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain';
-      host.appendChild(img);
-      renderer.domElement.style.visibility = 'hidden';
-    } catch (e) {}
-  };
-
-  if (reduce) { render(); return; }
-  const loop = () => {
-    requestAnimationFrame(loop);
-    if (!visible || document.hidden) return;
-    render();
-  };
-  requestAnimationFrame(loop);
 }
 
 /* ---------- boot ---------- */
@@ -569,6 +434,119 @@ function langFade() {
   });
 }
 
+/* ---------- craft: the swipeable phone ---------- */
+function craftDeck() {
+  const sec = document.getElementById('craft');
+  if (!sec) return;
+  const deck = sec.querySelector('[data-deck]');
+  const phone = document.getElementById('craftPhone');
+  if (!deck || !phone) return;
+  const all = [...deck.querySelectorAll('.cr-card')];
+  const dots = sec.querySelector('[data-dots]');
+  const hint = sec.querySelector('[data-hint]');
+  const chips = [...sec.querySelectorAll('.cp-chip')];
+  let filter = 'all';
+  let order = all.slice();
+
+  const apply = () => {
+    all.forEach((c) => c.classList.toggle('is-hidden', filter !== 'all' && c.dataset.tag !== filter));
+    order.forEach((c, i) => {
+      c.dataset.depth = String(Math.min(i, 4));
+    });
+    deck.classList.toggle('is-empty', order.length === 0);
+    if (dots) {
+      dots.innerHTML = order.map((_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('');
+    }
+  };
+
+  const hintOff = () => hint && hint.classList.add('is-off');
+
+  const flyOut = (card, dir) => {
+    if (!card) return;
+    hintOff();
+    card.classList.add('is-drag');
+    card.style.transform = `translateX(${dir * 130}%) rotate(${dir * 15}deg)`;
+    card.style.opacity = '0';
+    const finish = () => {
+      card.style.transition = 'none';
+      card.style.transform = '';
+      card.style.opacity = '';
+      card.classList.remove('is-drag');
+      order = order.slice(1).concat([card]);
+      apply();
+      requestAnimationFrame(() => {
+        card.style.transition = '';
+      });
+    };
+    if (reduce) finish();
+    else setTimeout(finish, 330);
+  };
+
+  // drag
+  let drag = null;
+  deck.addEventListener('pointerdown', (e) => {
+    if (!order.length) return;
+    if (e.target.closest('.cp-chip')) return;
+    const card = order[0];
+    drag = { card, x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId };
+    card.classList.add('is-drag');
+    try { deck.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  deck.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(drag.dx) > Math.abs(dy) && e.cancelable) e.preventDefault();
+    drag.card.style.transform = `translate(${drag.dx}px, ${(dy * 0.22).toFixed(1)}px) rotate(${(drag.dx / 24).toFixed(2)}deg)`;
+    drag.card.style.opacity = String(Math.max(0.35, 1 - Math.abs(drag.dx) / 430));
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    const { card, dx } = drag;
+    drag = null;
+    card.classList.remove('is-drag');
+    if (Math.abs(dx) > 64) {
+      flyOut(card, dx > 0 ? 1 : -1);
+    } else {
+      card.style.transform = '';
+      card.style.opacity = '';
+    }
+  };
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', endDrag);
+  deck.addEventListener('pointerleave', (e) => { if (drag && e.pointerId === drag.id) endDrag(); });
+
+  // keyboard
+  phone.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { flyOut(order[0], 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { flyOut(order[0], -1); e.preventDefault(); }
+  });
+
+  // filters
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      filter = chip.dataset.filter || 'all';
+      chips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      order = all.filter((c) => filter === 'all' || c.dataset.tag === filter);
+      all.forEach((c) => {
+        c.style.transition = 'none';
+        c.style.transform = '';
+        c.style.opacity = '';
+      });
+      apply();
+      requestAnimationFrame(() => {
+        all.forEach((c) => { c.style.transition = ''; });
+      });
+    });
+  });
+
+  apply();
+}
+
 function boot() {
   fitName();
   fitText();
@@ -582,7 +560,7 @@ function boot() {
   badgeTilt();
   reticle();
   appDemos();
-  stack3d();
+  craftDeck();
   magnetic();
   spine();
   langFade();
