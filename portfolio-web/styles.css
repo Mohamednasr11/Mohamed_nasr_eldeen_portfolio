@@ -886,6 +886,8 @@ main section[id], footer[id], section[id]{scroll-margin-top:84px}
 .cert-title{margin:0;font-family:var(--font-d);font-weight:600;font-size:clamp(14px,1.35vw,16px);line-height:1.34;letter-spacing:-.01em}
 [dir=rtl] .cert-title{font-family:var(--font-ar-b);font-size:15px;line-height:1.55;unicode-bidi:plaintext}
 .cert-meta{margin:0;color:var(--ink-3);font-size:9.5px;letter-spacing:.12em}
+.cert-dates{margin:2px 0 0;color:var(--ink-3);font-size:9px;letter-spacing:.08em;opacity:.9}
+[dir=rtl] .cert-dates{font-size:11px;letter-spacing:0}
 [dir=rtl] .cert-meta{font-size:11.5px;letter-spacing:0}
 @media (min-width:1001px){.edu-card{position:sticky;top:92px}}
 @media (max-width:1000px){.edu-band{grid-template-columns:minmax(0,1fr)}}
